@@ -19,13 +19,19 @@
   <body>
     <header class="nav-wrap">
       <div class="nav-inner">
-        <a href="index.html" style="display: flex"
-          ><img
-            class="nav-logo"
+        <a href="index.html" class="nav-brand">
+          <img
+            class="nav-logo nav-logo--full"
             src="assets/logo-full.png"
             alt="Stix and Codes"
-        /></a>
-        <nav class="nav-links">
+          />
+          <img
+            class="nav-logo nav-logo--mark"
+            src="assets/logo-mark.png"
+            alt="Stix and Codes"
+          />
+        </a>
+        <nav class="nav-links" id="nav-links">
           <a class="nav-link" href="index.html">Home</a>
           <a class="nav-link" href="programmes.html">Programmes</a>
           <a class="nav-link is-active" href="about.html">About</a>
@@ -33,6 +39,16 @@
           <a class="nav-link" href="contact.html">Contact</a>
         </nav>
         <a class="btn-nav-cta" href="book-trial.html">Book free trial</a>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </header>
 

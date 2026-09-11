@@ -78,7 +78,9 @@ img { max-width: 100%; display: block; }
   gap: 20px;
   flex-wrap: wrap;
 }
+.nav-brand { display: flex; align-items: center; flex: none; }
 .nav-logo { height: 38px; width: auto; flex: none; }
+.nav-logo--mark { display: none; height: 34px; }
 .nav-links { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
 .nav-link { font-weight: 800; font-size: 14.5px; color: var(--purple-text); }
 .nav-link:hover { color: var(--purple); }
@@ -96,6 +98,55 @@ img { max-width: 100%; display: block; }
   transition: background .2s;
 }
 .btn-nav-cta:hover { background: #a238b0; }
+
+/* Hamburger toggle (mobile only) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  flex: none;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--purple-darker);
+  transition: transform .25s cubic-bezier(.2,.8,.25,1), opacity .2s;
+}
+.nav-toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+.nav-toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+@media (max-width: 880px) {
+  .nav-logo--full { display: none; }
+  .nav-logo--mark { display: block; }
+  .nav-toggle { display: flex; order: 3; }
+  .btn-nav-cta { order: 2; }
+  .nav-links {
+    order: 4;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    width: 100%;
+    background: #ffffff;
+    border-top: 2px solid var(--purple-border);
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+  .nav-links.is-open { display: flex; }
+  .nav-link { width: 100%; padding: 10px 4px; }
+}
 
 /* ---------- Hero ---------- */
 .hero {
@@ -437,7 +488,7 @@ img { max-width: 100%; display: block; }
 .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; gap: 40px; flex-wrap: wrap; justify-content: space-between; }
 .footer-brand { flex: 1 1 230px; min-width: 200px; }
 .footer-brand img { height: 34px; width: auto; margin-bottom: 14px; }
-.footer-brand p { font-size: 13.5px; color: var(--purple-text); font-weight: 600; line-height: 1.5; max-width: 250px; margin: 0; opacity: 0.85; }
+.footer-brand p { font-size: 13.5px; color: var(--purple-text); font-weight: 600; line-height: 1.5; max-width: 260px; margin: 0; opacity: 0.85; }
 .footer-col { flex: 1 1 150px; min-width: 140px; }
 .footer-col-title { color: var(--purple-darker); font-weight: 800; font-size: 13px; margin-bottom: 12px; }
 .footer-links { display: flex; flex-direction: column; gap: 9px; }
