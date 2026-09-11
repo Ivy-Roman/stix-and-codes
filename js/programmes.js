@@ -17,12 +17,12 @@
         cards.forEach(function (card) {
           var bands = (card.getAttribute('data-bands') || '').split(',');
           var show = band === 'all' || bands.indexOf(band) !== -1;
-          card.classList.toggle('is-dimmed', !show);
+          card.classList.toggle('is-hidden', !show);
         });
 
         note.textContent = band === 'all'
           ? 'All six tracks, across every band.'
-          : 'Showing the ' + BAND_LABELS[band].split(' · ')[0] + ' tracks. Greyed cards sit outside this band.';
+          : 'Showing the tracks available for ' + BAND_LABELS[band] + '.';
       });
     });
   }
