@@ -1,0 +1,65 @@
+Primary Color 1 
+Name: Purple Core
+
+HEX: #b240c0
+RGB: (178, 64, 192)
+CMYK: (7, 67, 0, 25)
+Grayscale: 112
+
+Pantone: Approximate – Pantone 2592 C
+
+
+
+
+Secondary Color 1
+Name: Passion Pink 
+
+HEX: #d83879
+RGB: (216, 56, 121)
+CMYK: (0, 74, 44, 15)
+Grayscale: 111
+
+Pantone: Approximate – Pantone 7424 C
+
+
+
+
+
+Secondary Color 2: 
+Name: Cyber Cyan
+
+HEX: #6ed3e0
+RGB: (110, 211, 224)
+CMYK: (51, 6, 0, 12)
+Grayscale: 184
+
+Pantone: Approximate – Pantone 631 C
+
+
+
+
+
+Accent Color 1: Wine Grape (Dark Purple)
+Name: Wine Grape
+
+HEX: #5c1e4a
+RGB: (92, 30, 74)
+CMYK: (0, 67, 20, 64)
+Grayscale: 48
+
+Pantone: Approximate – 
+
+
+
+
+Accent Color 2: Phantom Plum (Darkest Purple)
+Name: Phantom Plum
+
+HEX: #330033
+RGB: (51, 0, 51)
+CMYK: (0, 100, 0, 80)
+Grayscale: 18
+
+Pantone: Approximate – Pantone 5255 C (very dark tone)
+
+For Shades and Tint, Reference Brand Manual

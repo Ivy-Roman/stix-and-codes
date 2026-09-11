@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#ffffff;font-family:'Nunito',sans-serif;color:#2b1330;}
+  a{color:#b240c0;text-decoration:none;}
+  a:hover{color:#8e2f9a;}
+  input,select,textarea{font-family:'Nunito',sans-serif;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:#b240c0 !important;box-shadow:0 0 0 4px rgba(178,64,192,.14);}
+  @keyframes scFloat1{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-14px) rotate(1.5deg);}}
+  @keyframes scFloat3{0%,100%{transform:translateY(0) rotate(1deg);}50%{transform:translateY(-8px) rotate(2.5deg);}}
+  @keyframes scUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+  @keyframes scPop{0%{opacity:0;transform:scale(.85);}62%{opacity:1;transform:scale(1.045);}100%{opacity:1;transform:scale(1);}}
+  @keyframes scLeft{from{opacity:0;transform:translateX(-38px);}to{opacity:1;transform:none;}}
+  @keyframes scRight{from{opacity:0;transform:translateX(38px);}to{opacity:1;transform:none;}}
+  @keyframes scGlide{from{opacity:0;transform:translateY(18px) scale(.97);}to{opacity:1;transform:none;}}
+</style>
+</helmet>
+
+<div style="width:100%;overflow-x:hidden;">
+
+<!-- NAV -->
+<div style="position:sticky;top:0;z-index:50;background:#ffffff;border-bottom:2px solid #f1e7f2;">
+  <div style="max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+    <a href="Homepage.dc.html" style="flex:none;display:flex;"><img src="assets/logo-full.png" alt="Stix and Codes" style="height:38px;width:auto;"></a>
+    <div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap;">
+      <a href="Homepage.dc.html" style="font-weight:800;font-size:14.5px;color:#5c1e4a;">Home</a>
+      <a href="Programmes.dc.html" style="font-weight:800;font-size:14.5px;color:#5c1e4a;">Programmes</a>
+      <a href="About.dc.html#story" style="font-weight:800;font-size:14.5px;color:#5c1e4a;">About</a>
+      <a href="Homepage.dc.html#stories" style="font-weight:800;font-size:14.5px;color:#5c1e4a;">Portfolio</a>
+      <a href="Contact.dc.html" style="font-weight:800;font-size:14.5px;color:#5c1e4a;">Contact</a>
+    </div>
+    <a href="Book Trial.dc.html" style="background:#b240c0;color:#ffffff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:14.5px;letter-spacing:0.02em;padding:12px 24px;border-radius:999px;box-shadow:0 4px 0 #8e2f9a;flex:none;" style-hover="background:#a238b0;">Book free trial</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div style="background:#fdf9fd;padding:70px 24px 74px;">
+  <div style="max-width:1080px;margin:0 auto;display:flex;gap:44px;align-items:center;flex-wrap:wrap;">
+    <div data-reveal="left" style="flex:1 1 460px;min-width:min(100%,240px);">
+      <h1 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(32px,5vw,54px);line-height:1.1;color:#330033;margin:0 0 20px;text-wrap:pretty;">Book a free trial class</h1>
+      <p style="font-size:18.5px;line-height:1.6;color:#5c1e4a;font-weight:600;margin:0 0 24px;max-width:520px;">See how your child learns with us. No cost, no commitment. Pick a band, tell us a little about your child, and we'll be in touch to schedule.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <div style="background:#e6f8fa;color:#5c1e4a;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;">Free 1-hour session</div>
+        <div style="background:#f7ecf8;color:#8e2f9a;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;">No card required</div>
+        <div style="background:#fdeaf1;color:#d83879;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;">Reply within 24 hours</div>
+      </div>
+    </div>
+    <div data-reveal="right" style="flex:0 1 300px;min-width:min(100%,220px);display:flex;justify-content:center;">
+      <div style="width:280px;height:280px;border-radius:40px;background:#f7ecf8;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;">
+        <img src="assets/pose-cheer.png" alt="Stix mascot cheering" style="width:210px;margin-bottom:-4px;animation:scFloat1 5.4s ease-in-out infinite;">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div id="form" style="background:#ffffff;padding:70px 24px 40px;">
+  <div style="max-width:760px;margin:0 auto;">
+
+    <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+      <div data-reveal="pop" style="background:#fdf9fd;border:2px solid #d9a6e0;border-radius:30px;padding:54px 40px;text-align:center;">
+        <div style="width:130px;height:130px;margin:0 auto 24px;border-radius:34px;background:#e6f8fa;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;">
+          <img src="assets/pose-walkwave.png" alt="Stix mascot waving" style="width:100px;animation:scFloat3 5.6s ease-in-out infinite;">
+        </div>
+        <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;color:#330033;margin:0 0 14px;">You're booked in.</h2>
+        <p style="font-size:17.5px;line-height:1.6;color:#5c1e4a;font-weight:600;margin:0 auto 22px;max-width:460px;">Thanks, {{ parentName }}. We've got {{ childPossessive }} details and we'll reach out on WhatsApp within 24 hours to confirm a time. Keep an eye on your phone.</p>
+        <p style="font-size:16px;line-height:1.55;color:#5c1e4a;font-weight:700;margin:0 auto 30px;max-width:460px;">While you wait, see what our students have built → <a href="Homepage.dc.html#stories" style="color:#b240c0;font-weight:800;border-bottom:2px solid #e6c4ea;">Portfolio</a></p>
+        <button type="button" onClick="{{ reset }}" style="background:#b240c0;color:#ffffff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;padding:15px 32px;border:none;border-radius:999px;box-shadow:0 4px 0 #8e2f9a;cursor:pointer;" style-hover="background:#a238b0;">Book another child</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+    <form onSubmit="{{ onSubmit }}" style="display:flex;flex-direction:column;gap:34px;">
+
+      <!-- CHILD -->
+      <div data-reveal="up" style="background:#ffffff;border:2px solid #f1e7f2;border-radius:28px;padding:34px;box-shadow:0 14px 32px rgba(92,30,74,0.06);">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+          <div style="width:30px;height:30px;border-radius:10px;background:#f7ecf8;color:#8e2f9a;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;">1</div>
+          <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;color:#330033;margin:0;">About your child</h2>
+        </div>
+        <p style="font-size:14.5px;color:#5c1e4a;font-weight:600;margin:0 0 24px;opacity:.8;padding-left:42px;">We use the age to suggest the right learning band.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;">
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-weight:800;font-size:14px;color:#330033;">Child's first name <span style="color:#d83879;">*</span></span>
+            <input type="text" required placeholder="e.g. Zara" value="{{ childName }}" onChange="{{ setChildName }}" style="border:2px solid #f1e7f2;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;color:#2b1330;background:#ffffff;transition:border-color .2s,box-shadow .2s;">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-weight:800;font-size:14px;color:#330033;">Child's age <span style="color:#d83879;">*</span></span>
+            <select required value="{{ age }}" onChange="{{ setAge }}" style="border:2px solid #f1e7f2;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;color:#2b1330;background:#ffffff;appearance:none;transition:border-color .2s,box-shadow .2s;">
+              <option value="">Select age</option>
+              <sc-for list="{{ ages }}" as="a" hint-placeholder-count="12">
+                <option value="{{ a.value }}">{{ a.label }}</option>
+              </sc-for>
+            </select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-weight:800;font-size:14px;color:#330033;">Age band</span>
+            <select value="{{ band }}" onChange="{{ setBand }}" style="border:2px solid #f1e7f2;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;color:#2b1330;background:#ffffff;appearance:none;transition:border-color .2s,box-shadow .2s;">
+              <option value="">Auto-filled from age</option>
+              <option value="Spark">Spark · 6–9</option>
+              <option value="Pulse">Pulse · 10–13</option>
+              <option value="Forge">Forge · 14–17</option>
+            </select>
+            <span style="font-size:13px;font-weight:700;color:#8e2f9a;">{{ bandHint }}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- INTERESTS -->
+      <div data-reveal="up" style="background:#ffffff;border:2px solid #f1e7f2;border-radius:28px;padding:34px;box-shadow:0 14px 32px rgba(92,30,74,0.06);">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+          <div style="width:30px;height:30px;border-radius:10px;background:#e6f8fa;color:#5c1e4a;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;">2</div>
+          <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;color:#330033;margin:0;">What they're interested in</h2>
+        </div>
+        <p style="font-size:14.5px;color:#5c1e4a;font-weight:600;margin:0 0 24px;opacity:.8;padding-left:42px;">{{ trackHint }}</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-bottom:24px;">
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-weight:800;font-size:14px;color:#330033;">Track of interest <span style="color:#d83879;">*</span></span>
+            <select required value="{{ track }}" onChange="{{ setTrack }}" style="border:2px solid #f1e7f2;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;color:#2b1330;background:#ffffff;appearance:none;transition:border-color .2s,box-shadow .2s;">
+              <option value="">Select a track</option>
+              <sc-for list="{{ tracks }}" as="t" hint-placeholder-count="5">
+                <option value="{{ t }}">{{ t }}</option>
+              </sc-for>
+            </select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-weight:800;font-size:14px;color:#330033;">Preferred format</span>
+            <select value="{{ format }}" onChange="{{ setFormat }}" style="border:2px solid #f1e7f2;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;color:#2b1330;background:#ffffff;appearance:none;transition:border-color .2s,box-shadow .2s;">
+              <option value="Not sure yet">Not sure yet</option>
+              <option value="One-on-One">One-on-One</option>
+              <option value="Group">Group</option>
+            </select>
+          </label>
+        </div>
+        <div>
+          <span style="font-weight:800;font-size:14px;color:#330033;display:block;margin-bottom:12px;">Delivery</span>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <sc-for list="{{ deliveryOpts }}" as="d" hint-placeholder-count="3">
+              <label style="display:flex;align-items:center;gap:10px;border:2px solid {{ d.border }};background:{{ d.bg }};border-radius:999px;padding:11px 20px;cursor:pointer;transition:border-color .2s,background .2s;">
+                <input type="radio" name="delivery" value="{{ d.value }}" checked="{{ d.checked }}" onChange="{{ setDelivery }}" style="accent-color:#b240c0;width:17px;height:17px;margin:0;">
+                <span style="font-weight:800;font-size:14.5px;color:{{ d.fg }};">{{ d.value }}</span>
+              </label>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARENT -->
+      <div data-reveal="up" style="background:#ffffff;border:2px solid #f1e7f2;border-radius:28px;padding:34px;box-shadow:0 14px 32px rgba(92,30,74,0.06);">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+          <div style="width:30px;height:30px;border-radius:10px;background:#fdeaf1;color:#d83879;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;">3</div>
+          <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;color:#330033;margin:0;">Parent or guardian contact</h2>
+        </div>
+        <p style="font-size:14.5px;color:#5c1e4a;font-weight:600;margin:0 0 24px;opacity:.8;padding-left:42px;">We follow up on WhatsApp or email, whichever you prefer.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;">
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-weight:800;font-size:14px;color:#330033;">Parent/guardian name <span style="color:#d83879;">*</span></span>
+            <input type="text" required placeholder="Full name" value="{{ parentName }}" onChange="{{ setParentName }}" style="border:2px solid #f1e7f2;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;color:#2b1330;background:#ffffff;transition:border-color .2s,box-shadow .2s;">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-weight:800;font-size:14px;color:#330033;">Email <span style="color:#d83879;">*</span></span>
+            <input type="email" required placeholder="you@email.com" value="{{ email }}" onChange="{{ setEmail }}" style="border:2px solid #f1e7f2;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;color:#2b1330;background:#ffffff;transition:border-color .2s,box-shadow .2s;">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-weight:800;font-size:14px;color:#330033;">Phone / WhatsApp <span style="color:#d83879;">*</span></span>
+            <div style="display:flex;gap:10px;">
+              <select value="{{ dialCode }}" onChange="{{ setDialCode }}" style="flex:0 0 96px;border:2px solid #f1e7f2;border-radius:14px;padding:14px 10px;font-size:15px;font-weight:700;color:#2b1330;background:#ffffff;appearance:none;transition:border-color .2s,box-shadow .2s;">
+                <option value="+234">+234</option>
+                <option value="+44">+44</option>
+                <option value="+1">+1</option>
+                <option value="other">Other</option>
+              </select>
+              <input type="tel" required placeholder="801 234 5678" value="{{ phone }}" onChange="{{ setPhone }}" style="flex:1 1 auto;min-width:0;border:2px solid #f1e7f2;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;color:#2b1330;background:#ffffff;transition:border-color .2s,box-shadow .2s;">
+            </div>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-weight:800;font-size:14px;color:#330033;">Country <span style="color:#d83879;">*</span></span>
+            <select required value="{{ country }}" onChange="{{ setCountry }}" style="border:2px solid #f1e7f2;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;color:#2b1330;background:#ffffff;appearance:none;transition:border-color .2s,box-shadow .2s;">
+              <option value="">Select country</option>
+              <option value="Nigeria">Nigeria</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="United States">United States</option>
+              <option value="Canada">Canada</option>
+              <option value="Other">Other</option>
+            </select>
+            <span style="font-size:13px;font-weight:700;color:#8e2f9a;">Helps us schedule in your time zone.</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- SCHEDULING + OPTIONAL -->
+      <div data-reveal="up" style="background:#fdf9fd;border:2px solid #f1e7f2;border-radius:28px;padding:34px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
+          <div style="width:30px;height:30px;border-radius:10px;background:#f0e6ee;color:#5c1e4a;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;">4</div>
+          <h2 style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;color:#330033;margin:0;">Scheduling &amp; extras</h2>
+        </div>
+        <p style="font-size:14.5px;color:#5c1e4a;font-weight:600;margin:0 0 24px;opacity:.8;padding-left:42px;">All optional — it just helps us get it right first time.</p>
+        <span style="font-weight:800;font-size:14px;color:#330033;display:block;margin-bottom:12px;">Preferred days &amp; times</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;">
+          <sc-for list="{{ slotOpts }}" as="s" hint-placeholder-count="5">
+            <label style="display:flex;align-items:center;gap:9px;border:2px solid {{ s.border }};background:{{ s.bg }};border-radius:999px;padding:10px 18px;cursor:pointer;transition:border-color .2s,background .2s;">
+              <input type="checkbox" checked="{{ s.checked }}" onChange="{{ s.toggle }}" style="accent-color:#b240c0;width:16px;height:16px;margin:0;">
+              <span style="font-weight:800;font-size:14px;color:{{ s.fg }};">{{ s.label }}</span>
+            </label>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-bottom:22px;">
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-weight:800;font-size:14px;color:#330033;">How did you hear about us?</span>
+            <select value="{{ source }}" onChange="{{ setSource }}" style="border:2px solid #f1e7f2;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;color:#2b1330;background:#ffffff;appearance:none;transition:border-color .2s,box-shadow .2s;">
+              <option value="">Select one</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Referral">Referral</option>
+              <option value="Google">Google</option>
+              <option value="Event">Event</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-weight:800;font-size:14px;color:#330033;">Anything we should know?</span>
+            <textarea rows="3" placeholder="Learning needs, prior experience, questions…" value="{{ notes }}" onChange="{{ setNotes }}" style="border:2px solid #f1e7f2;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:600;color:#2b1330;background:#ffffff;resize:vertical;transition:border-color .2s,box-shadow .2s;"></textarea>
+          </label>
+        </div>
+        <label style="display:flex;align-items:center;gap:12px;background:#ffffff;border:2px solid {{ aiBorder }};border-radius:18px;padding:16px 20px;cursor:pointer;transition:border-color .2s;">
+          <input type="checkbox" checked="{{ aiInterest }}" onChange="{{ toggleAi }}" style="accent-color:#b240c0;width:18px;height:18px;margin:0;flex:none;">
+          <span style="font-weight:800;font-size:15px;color:#330033;">Interested in AI modules</span>
+          <span style="font-size:13.5px;font-weight:700;color:#5c1e4a;opacity:.75;">Prompting, AI tools, and safe use — added to select tracks.</span>
+        </label>
+      </div>
+
+      <div data-reveal="pop" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+        <button type="submit" style="background:#b240c0;color:#ffffff;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:19px;letter-spacing:0.01em;padding:18px 46px;border:none;border-radius:999px;box-shadow:0 5px 0 #8e2f9a;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.25,1),background .2s;" style-hover="background:#a238b0;transform:translateY(-2px);" style-active="transform:translateY(2px);box-shadow:0 2px 0 #8e2f9a;">Book my free trial</button>
+        <div style="font-size:13.5px;font-weight:700;color:#5c1e4a;opacity:.75;text-align:center;">We only use these details to arrange the class. No spam, ever.</div>
+      </div>
+    </form>
+    </sc-if>
+  </div>
+</div>
+
+<!-- WHAT HAPPENS NEXT -->
+<div style="background:#ffffff;padding:30px 24px 88px;">
+  <div style="max-width:960px;margin:0 auto;">
+    <h2 data-reveal="up" style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(26px,3.6vw,36px);color:#330033;margin:0 0 34px;text-align:center;">What happens next</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
+        <div data-reveal="pop" data-delay="{{ s.delay }}">
+          <div style="background:#ffffff;border:2px solid #f1e7f2;border-radius:24px;padding:28px;height:100%;box-sizing:border-box;transition:transform .3s cubic-bezier(.2,.8,.25,1),box-shadow .3s,border-color .3s;" style-hover="transform:translateY(-8px);box-shadow:0 20px 38px rgba(92,30,74,.12);border-color:#d9a6e0;">
+            <div style="width:44px;height:44px;border-radius:14px;background:{{ s.tint }};color:{{ s.color }};font-family:'Baloo 2',sans-serif;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;">{{ s.n }}</div>
+            <div style="font-family:'Baloo 2',sans-serif;font-weight:700;font-size:19px;color:#330033;margin-bottom:8px;">{{ s.title }}</div>
+            <div style="font-size:14.5px;line-height:1.55;color:#5c1e4a;font-weight:600;">{{ s.desc }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div style="border-top:2px solid #f1e7f2;padding:56px 24px 24px;">
+  <div style="max-width:1180px;margin:0 auto;display:flex;gap:48px;flex-wrap:wrap;">
+    <div style="flex:2 1 320px;min-width:min(100%,250px);">
+      <img src="assets/logo-full.png" alt="Stix and Codes" style="height:34px;width:auto;margin-bottom:14px;">
+      <p style="font-size:13.5px;color:#5c1e4a;font-weight:600;line-height:1.55;max-width:300px;margin:0;opacity:0.85;">Coding, robotics and AI for children 6–17, across Nigeria, the UK, the US and Canada.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+        <sc-for list="{{ socials }}" as="s" hint-placeholder-count="7">
+          <a href="{{ s.url }}" target="_blank" rel="noopener" aria-label="{{ s.name }}" title="{{ s.name }}" style="width:36px;height:36px;border-radius:12px;background:#f7ecf8;color:#8e2f9a;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .25s cubic-bezier(.2,.8,.25,1),background .2s,color .2s;" style-hover="background:#b240c0;color:#ffffff;transform:translateY(-3px);">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="{{ s.path }}"></path></svg>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+    <div style="flex:1 1 170px;min-width:150px;">
+      <div style="color:#330033;font-weight:800;font-size:13px;margin-bottom:14px;">Explore</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a href="Homepage.dc.html" style="color:#5c1e4a;font-size:13.5px;font-weight:600;">Home</a>
+        <a href="Programmes.dc.html" style="color:#5c1e4a;font-size:13.5px;font-weight:600;">Programmes</a>
+        <a href="Homepage.dc.html#stories" style="color:#5c1e4a;font-size:13.5px;font-weight:600;">Portfolio</a>
+        <a href="About.dc.html#story" style="color:#5c1e4a;font-size:13.5px;font-weight:600;">About</a>
+        <a href="Book Trial.dc.html" style="color:#5c1e4a;font-size:13.5px;font-weight:600;">Book a Free Trial Class</a>
+      </div>
+    </div>
+    <div style="flex:1 1 170px;min-width:150px;">
+      <div style="color:#330033;font-weight:800;font-size:13px;margin-bottom:14px;">Company</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <a href="For Schools.dc.html" style="color:#5c1e4a;font-size:13.5px;font-weight:600;">For Schools</a>
+        <a href="Careers.dc.html" style="color:#5c1e4a;font-size:13.5px;font-weight:600;">Careers</a>
+        <a href="Contact.dc.html" style="color:#5c1e4a;font-size:13.5px;font-weight:600;">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div style="max-width:1180px;margin:40px auto 0;padding-top:20px;border-top:2px solid #f7f0f7;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12.5px;color:#5c1e4a;font-weight:600;">
+    <span style="opacity:0.7;">© 2026 Stix and Codes Academy</span>
+    <a href="#" style="color:#5c1e4a;opacity:0.7;font-weight:600;">Privacy Policy</a>
+    <a href="#" style="color:#5c1e4a;opacity:0.7;font-weight:600;">Terms</a>
+  </div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1180,&quot;height&quot;:900}}">
+const BANDS = {
+  Spark: { label: 'Spark · 6–9', tracks: ['Web Dev', 'Game Dev', 'Product Design', 'Robotics'] },
+  Pulse: { label: 'Pulse · 10–13', tracks: ['Web Dev', 'Game Dev', 'Product Design', 'Robotics', 'Tech Business'] },
+  Forge: { label: 'Forge · 14–17', tracks: ['Web Dev', 'Game Dev', 'Product Design', 'Robotics', 'Tech Business', 'Tech Career Mentorship'] },
+};
+const SLOTS = ['Weekday', 'Weekend', 'Mornings', 'Afternoons', 'Evenings'];
+
+const SOCIALS = [
+  { name: 'WhatsApp', url: 'https://wa.me/2349134153422', path: 'M12.04 2.2c-5.4 0-9.78 4.38-9.78 9.78 0 1.72.45 3.4 1.3 4.88L2.2 21.8l5.08-1.33a9.74 9.74 0 0 0 4.76 1.22h.01c5.4 0 9.78-4.38 9.78-9.78 0-2.61-1.02-5.07-2.87-6.92a9.71 9.71 0 0 0-6.92-2.87zm0 17.93h-.01a8.1 8.1 0 0 1-4.12-1.13l-.3-.18-3.06.8.82-2.98-.19-.31a8.1 8.1 0 0 1-1.24-4.33 8.13 8.13 0 0 1 13.88-5.74 8.06 8.06 0 0 1 2.38 5.75 8.13 8.13 0 0 1-8.16 8.12zm4.46-6.08c-.24-.12-1.45-.71-1.67-.8-.23-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-1.96-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.24-.02-.37.1-.5.11-.11.24-.28.36-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.75-1.82-.2-.47-.4-.4-.55-.41h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.1 3.64.58.25 1.02.4 1.37.5.58.19 1.1.16 1.52.1.46-.07 1.45-.6 1.65-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.46-.28z' },
+  { name: 'Instagram', url: 'https://instagram.com/stixandcodes', path: 'M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.6.23 1 .5 1.4.95.45.44.72.84.95 1.4.17.44.36 1.04.42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.23.6-.5 1-.95 1.4-.44.45-.84.72-1.4.95-.44.17-1.04.36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42-.6-.23-1-.5-1.4-.95a3.8 3.8 0 0 1-.95-1.4c-.17-.44-.36-1.04-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.23-.6.5-1 .95-1.4.44-.45.84-.72 1.4-.95.44-.17 1.04-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 1.98c-3.14 0-3.5.01-4.74.07-.95.04-1.46.2-1.8.33-.45.18-.77.39-1.11.73-.34.34-.55.66-.73 1.11-.13.34-.29.85-.33 1.8-.06 1.24-.07 1.6-.07 4.74s.01 3.5.07 4.74c.04.95.2 1.46.33 1.8.18.45.39.77.73 1.11.34.34.66.55 1.11.73.34.13.85.29 1.8.33 1.24.06 1.6.07 4.74.07s3.5-.01 4.74-.07c.95-.04 1.46-.2 1.8-.33.45-.18.77-.39 1.11-.73.34-.34.55-.66.73-1.11.13-.34.29-.85.33-1.8.06-1.24.07-1.6.07-4.74s-.01-3.5-.07-4.74c-.04-.95-.2-1.46-.33-1.8a2.9 2.9 0 0 0-.73-1.11 2.9 2.9 0 0 0-1.11-.73c-.34-.13-.85-.29-1.8-.33-1.24-.06-1.6-.07-4.74-.07zm0 3.37a4.45 4.45 0 1 1 0 8.9 4.45 4.45 0 0 1 0-8.9zm0 7.34a2.89 2.89 0 1 0 0-5.78 2.89 2.89 0 0 0 0 5.78zm5.66-7.54a1.04 1.04 0 1 1-2.08 0 1.04 1.04 0 0 1 2.08 0z' },
+  { name: 'Facebook', url: 'https://facebook.com/stixandcodes', path: 'M13.5 21.9v-8.2h2.8l.42-3.26H13.5V8.36c0-.94.26-1.58 1.61-1.58h1.72V3.86c-.3-.04-1.32-.13-2.5-.13-2.48 0-4.18 1.51-4.18 4.29v2.42H7.33v3.26h2.82v8.2h3.35z' },
+  { name: 'TikTok', url: 'https://tiktok.com/@stixandcodes', path: 'M16.6 2h-3.1v13.3a2.3 2.3 0 1 1-1.7-2.22V9.86a5.5 5.5 0 1 0 4.94 5.47V8.9a6.3 6.3 0 0 0 3.6 1.13V6.85A3.63 3.63 0 0 1 16.6 2z' },
+  { name: 'Threads', url: 'https://threads.net/@stixandcodes', path: 'M12.2 22c-2.9-.02-5.13-.98-6.62-2.85C4.25 17.48 3.57 15.16 3.55 12.2v-.02c.02-2.96.7-5.28 2.03-6.94C7.07 3.37 9.3 2.4 12.2 2.39h.01c2.23.02 4.1.6 5.55 1.74 1.36 1.07 2.32 2.6 2.85 4.54l-1.94.54c-.9-3.26-3.1-4.87-6.47-4.9-2.25.02-3.95.73-5.05 2.12-1.03 1.3-1.56 3.17-1.58 5.57.02 2.4.55 4.28 1.58 5.58 1.1 1.38 2.8 2.1 5.05 2.11 2.03-.01 3.38-.49 4.5-1.6 1.28-1.26 1.26-2.8.85-3.75-.24-.55-.68-1.01-1.27-1.36-.15 1.05-.48 1.9-1 2.55-.7.87-1.7 1.35-2.98 1.42-.97.05-1.9-.17-2.63-.64a3.05 3.05 0 0 1-1.45-2.37c-.06-1.02.35-1.95 1.14-2.63.76-.64 1.83-1.02 3.1-1.09.93-.05 1.8 0 2.6.13-.1-.65-.32-1.16-.64-1.52-.44-.5-1.12-.75-2.02-.76h-.03c-.72 0-1.7.2-2.32 1.13l-1.65-1.11c.83-1.24 2.19-1.93 3.97-1.93h.04c1.47.01 2.63.46 3.44 1.35.72.79 1.12 1.9 1.19 3.29.16.07.32.14.47.22 1.36.64 2.36 1.6 2.88 2.79.73 1.66.8 4.37-1.4 6.54-1.5 1.48-3.33 2.15-5.9 2.17h-.01zm1.24-9.28c-.17 0-.34 0-.52.02-1.6.09-2.6.82-2.54 1.87.06 1.1 1.28 1.61 2.45 1.55 1.08-.06 2.48-.48 2.72-3.27a7.6 7.6 0 0 0-2.1-.17z' },
+  { name: 'LinkedIn', url: 'https://linkedin.com/company/stixandcodes', path: 'M6.94 5.1a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0zM3.3 8.5h3.4V21H3.3V8.5zm5.5 0h3.25v1.7h.05c.45-.86 1.56-1.76 3.2-1.76 3.43 0 4.06 2.25 4.06 5.18V21h-3.4v-6.53c0-1.56-.03-3.56-2.17-3.56-2.17 0-2.5 1.7-2.5 3.45V21H8.8V8.5z' },
+  { name: 'YouTube', url: 'https://youtube.com/@stixandcodes', path: 'M21.6 7.2a2.77 2.77 0 0 0-1.95-1.96C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.65.46A2.77 2.77 0 0 0 2.4 7.2C1.94 8.93 1.94 12 1.94 12s0 3.07.46 4.8a2.77 2.77 0 0 0 1.95 1.94c1.72.46 7.65.46 7.65.46s5.93 0 7.65-.46a2.77 2.77 0 0 0 1.95-1.95c.46-1.72.46-4.79.46-4.79s0-3.07-.46-4.8zM10.1 15.3V8.7l5.72 3.3-5.72 3.3z' },
+];
+
+class Component extends DCLogic {
+  state = {
+    submitted: false, childName: '', age: '', band: '', bandAuto: true,
+    track: '', format: 'Not sure yet', delivery: 'Either',
+    parentName: '', email: '', dialCode: '+234', phone: '', country: '',
+    slots: [], source: '', notes: '', aiInterest: false,
+  };
+
+  componentDidMount() {
+    const anim = { up: 'scUp', pop: 'scPop', left: 'scLeft', right: 'scRight', glide: 'scGlide' };
+    const play = (el) => {
+      if (el.getAttribute('data-rev-done')) return;
+      el.setAttribute('data-rev-done', '1');
+      const kind = anim[el.getAttribute('data-reveal')] || 'scUp';
+      const delay = parseInt(el.getAttribute('data-delay') || '0', 10);
+      el.style.opacity = '';
+      el.style.animation = kind + ' .72s cubic-bezier(.22,.9,.24,1) ' + delay + 'ms both';
+    };
+    let alive = false;
+    const io = new IntersectionObserver((entries) => {
+      alive = true;
+      entries.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    const scan = () => {
+      document.querySelectorAll('[data-reveal]:not([data-rev-init])').forEach((el) => {
+        el.setAttribute('data-rev-init', '1');
+        el.style.opacity = '0';
+        io.observe(el);
+        setTimeout(() => { if (!el.getAttribute('data-rev-done')) play(el); }, 1600);
+      });
+    };
+    scan();
+    [200, 700, 1600, 3000].forEach((t) => setTimeout(scan, t));
+    setTimeout(() => {
+      if (alive) return;
+      io.disconnect();
+      document.querySelectorAll('[data-reveal]').forEach(play);
+    }, 1800);
+    this._io = io;
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); }
+
+  bandForAge(age) {
+    const n = parseInt(age, 10);
+    if (!n) return '';
+    if (n <= 9) return 'Spark';
+    if (n <= 13) return 'Pulse';
+    return 'Forge';
+  }
+
+  renderVals() {
+    const s = this.state;
+    const band = s.band || '';
+    const tracks = band && BANDS[band] ? BANDS[band].tracks : Object.keys(BANDS).reduce((acc, k) => {
+      BANDS[k].tracks.forEach((t) => { if (acc.indexOf(t) === -1) acc.push(t); });
+      return acc;
+    }, []);
+
+    const set = (key) => (e) => this.setState({ [key]: e.target.value });
+
+    const deliveryOpts = ['Virtual', 'In-person', 'Either'].map((v) => {
+      const on = s.delivery === v;
+      return { value: v, checked: on, border: on ? '#b240c0' : '#f1e7f2', bg: on ? '#f7ecf8' : '#ffffff', fg: on ? '#8e2f9a' : '#5c1e4a' };
+    });
+
+    const slotOpts = SLOTS.map((label) => {
+      const on = s.slots.indexOf(label) !== -1;
+      return {
+        label, checked: on,
+        border: on ? '#5c1e4a' : '#f1e7f2', bg: on ? '#e6f8fa' : '#ffffff', fg: on ? '#5c1e4a' : '#5c1e4a',
+        toggle: () => this.setState((st) => ({ slots: on ? st.slots.filter((x) => x !== label) : st.slots.concat(label) })),
+      };
+    });
+
+    return {
+      socials: SOCIALS,
+      submitted: s.submitted,
+      notSubmitted: !s.submitted,
+      childName: s.childName,
+      childPossessive: (s.childName || 'your child').trim() + (/s$/i.test((s.childName || '').trim()) ? '\u2019' : '\u2019s'),
+      age: s.age, band, track: s.track, format: s.format,
+      parentName: s.parentName, email: s.email, dialCode: s.dialCode, phone: s.phone,
+      country: s.country, source: s.source, notes: s.notes, aiInterest: s.aiInterest,
+      aiBorder: s.aiInterest ? '#b240c0' : '#f1e7f2',
+      ages: Array.from({ length: 12 }, (_, i) => ({ value: String(i + 6), label: (i + 6) + ' years old' })),
+      tracks, deliveryOpts, slotOpts,
+      bandHint: band ? (s.bandAuto && s.age ? 'Suggested from age ' + s.age + ': ' + BANDS[band].label : BANDS[band].label) : 'Pick an age and we\u2019ll fill this in.',
+      trackHint: band ? 'Showing tracks available for ' + BANDS[band].label + '.' : 'Choose an age band first to see the matching tracks.',
+      setChildName: set('childName'),
+      setAge: (e) => {
+        const age = e.target.value;
+        const nb = this.bandForAge(age);
+        const valid = nb && BANDS[nb].tracks.indexOf(this.state.track) !== -1;
+        this.setState({ age, band: nb, bandAuto: true, track: valid ? this.state.track : '' });
+      },
+      setBand: (e) => {
+        const nb = e.target.value;
+        const valid = nb && BANDS[nb] && BANDS[nb].tracks.indexOf(this.state.track) !== -1;
+        this.setState({ band: nb, bandAuto: false, track: valid ? this.state.track : '' });
+      },
+      setTrack: set('track'), setFormat: set('format'),
+      setDelivery: set('delivery'),
+      setParentName: set('parentName'), setEmail: set('email'),
+      setDialCode: set('dialCode'), setPhone: set('phone'), setCountry: set('country'),
+      setSource: set('source'), setNotes: set('notes'),
+      toggleAi: () => this.setState((st) => ({ aiInterest: !st.aiInterest })),
+      onSubmit: (e) => { e.preventDefault(); this.setState({ submitted: true }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      reset: () => this.setState({
+        submitted: false, childName: '', age: '', band: '', bandAuto: true, track: '',
+        format: 'Not sure yet', delivery: 'Either', notes: '', slots: [], source: '', aiInterest: false,
+      }),
+      steps: [
+        { n: '1', title: 'We confirm your slot', desc: 'A tutor reviews the details and messages you on WhatsApp or email within 24 hours.', tint: '#f7ecf8', color: '#8e2f9a', delay: 0 },
+        { n: '2', title: 'Your child sits the class', desc: 'A full one-hour live session with a real tutor, in their suggested band and track.', tint: '#e6f8fa', color: '#5c1e4a', delay: 100 },
+        { n: '3', title: 'You get a short report', desc: 'What they built, how they took to it, and the path we\u2019d recommend next. No obligation.', tint: '#fdeaf1', color: '#d83879', delay: 200 },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
