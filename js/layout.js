@@ -3,26 +3,26 @@
 // placeholders and sets <body data-page="..."> to mark the active nav link.
 (function () {
   var NAV_ITEMS = [
-    { key: 'home', label: 'Home', href: 'index.html' },
-    { key: 'programmes', label: 'Programmes', href: 'programmes.html' },
-    { key: 'about', label: 'About', href: 'about.html' },
-    { key: 'portfolio', label: 'Portfolio', href: 'portfolio.html' },
-    { key: 'for-schools', label: 'For Schools', href: 'for-schools.html' },
-    { key: 'contact', label: 'Contact', href: 'contact.html' }
+    { key: 'home', label: 'Home', href: '/' },
+    { key: 'programmes', label: 'Programmes', href: '/programmes' },
+    { key: 'about', label: 'About', href: '/about' },
+    { key: 'portfolio', label: 'Portfolio', href: '/portfolio' },
+    { key: 'for-schools', label: 'For Schools', href: '/for-schools' },
+    { key: 'contact', label: 'Contact', href: '/contact' }
   ];
 
   var FOOTER_EXPLORE = [
-    { key: 'home', label: 'Home', href: 'index.html' },
-    { key: 'programmes', label: 'Programmes', href: 'programmes.html' },
-    { key: 'portfolio', label: 'Portfolio', href: 'portfolio.html' },
-    { key: 'about', label: 'About', href: 'about.html' },
-    { key: 'book-trial', label: 'Book a Free Trial Class', href: 'book-trial.html' }
+    { key: 'home', label: 'Home', href: '/' },
+    { key: 'programmes', label: 'Programmes', href: '/programmes' },
+    { key: 'portfolio', label: 'Portfolio', href: '/portfolio' },
+    { key: 'about', label: 'About', href: '/about' },
+    { key: 'book-trial', label: 'Book a Free Trial Class', href: '/book-trial' }
   ];
 
   var FOOTER_COMPANY = [
-    { key: 'for-schools', label: 'For Schools', href: 'for-schools.html' },
-    { key: 'careers', label: 'Careers', href: 'careers.html' },
-    { key: 'contact', label: 'Contact', href: 'contact.html' }
+    { key: 'for-schools', label: 'For Schools', href: '/for-schools' },
+    { key: 'careers', label: 'Careers', href: '/careers' },
+    { key: 'contact', label: 'Contact', href: '/contact' }
   ];
 
   var SOCIALS = [
@@ -78,12 +78,12 @@
     return (
       '<header class="nav-wrap">' +
         '<div class="nav-inner">' +
-          '<a href="index.html" class="nav-brand">' +
-            '<img class="nav-logo nav-logo--full" src="assets/logo-full.png" alt="Stix and Codes">' +
-            '<img class="nav-logo nav-logo--mark" src="assets/logo-mark.png" alt="Stix and Codes">' +
+          '<a href="/" class="nav-brand">' +
+            '<img class="nav-logo nav-logo--full" src="/assets/logo-full.png" alt="Stix and Codes">' +
+            '<img class="nav-logo nav-logo--mark" src="/assets/logo-mark.png" alt="Stix and Codes">' +
           '</a>' +
           '<nav class="nav-links" id="nav-links">' + links + '</nav>' +
-          '<a class="btn-nav-cta" href="book-trial.html">Book free trial</a>' +
+          '<a class="btn-nav-cta" href="/book-trial">Book free trial</a>' +
           '<button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">' +
             '<span></span><span></span><span></span>' +
           '</button>' +
@@ -108,7 +108,7 @@
       '<footer class="site-footer">' +
         '<div class="footer-inner">' +
           '<div class="footer-brand">' +
-            '<img src="assets/logo-full.png" alt="Stix and Codes">' +
+            '<img src="/assets/logo-full.png" alt="Stix and Codes">' +
             '<p>Coding, robotics and AI for children 6-17, across Nigeria, the UK, the US and Canada.</p>' +
             '<div class="footer-socials">' + socials + '</div>' +
           '</div>' +

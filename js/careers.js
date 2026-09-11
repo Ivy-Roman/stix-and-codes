@@ -1,28 +1,5 @@
-// Stix and Codes — Careers page: role list/detail routing + skill tabs
+// Stix and Codes — Careers role detail pages: skill tabs
 (function () {
-  function showList() {
-    document.getElementById('careers-list-view').hidden = false;
-    document.querySelectorAll('.role-detail-page').forEach(function (el) { el.hidden = true; });
-  }
-
-  function showRole(roleId) {
-    var target = document.getElementById('role-' + roleId);
-    if (!target) { showList(); return; }
-    document.getElementById('careers-list-view').hidden = true;
-    document.querySelectorAll('.role-detail-page').forEach(function (el) { el.hidden = true; });
-    target.hidden = false;
-    window.scrollTo({ top: 0 });
-  }
-
-  function route() {
-    var hash = window.location.hash.replace('#', '');
-    if (hash.indexOf('role-') === 0) {
-      showRole(hash.replace('role-', ''));
-    } else {
-      showList();
-    }
-  }
-
   function initSkillTabs() {
     document.querySelectorAll('.role-detail-page').forEach(function (page) {
       var tabs = page.querySelectorAll('.role-group-tab');
@@ -40,8 +17,6 @@
 
   function init() {
     initSkillTabs();
-    window.addEventListener('hashchange', route);
-    route();
   }
 
   if (document.readyState === 'loading') {
