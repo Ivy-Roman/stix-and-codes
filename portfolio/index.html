@@ -1,123 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio | Stix and Codes Academy</title>
-<meta name="description" content="Real projects, designed, built, and published by Stix and Codes Academy students, across game design, web development, robotics, and more.">
-<link rel="icon" href="/assets/logo-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
-</head>
-<body data-page="portfolio">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio | Stix and Codes Academy</title>
+    <meta
+      name="description"
+      content="Real projects, designed, built, and published by Stix and Codes Academy students, across game design, web development, robotics, and more."
+    />
+    <link rel="icon" href="/assets/logo-mark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body data-page="portfolio">
+    <div id="site-header"></div>
 
-<div id="site-header"></div>
+    <main>
+      <!-- HEADER + PROJECT GRID -->
+      <section class="stories">
+        <div class="stories-head">
+          <img
+            src="/assets/pose-pencil.png"
+            alt="Stix mascot holding a giant pencil"
+          />
+          <h1>What our students build</h1>
+        </div>
+        <p class="stories-sub">
+          Real projects, designed, built, and published by our students.
+        </p>
 
-<main>
+        <div class="stories-grid portfolio-grid">
+          <div data-reveal="up" class="story-card">
+            <div class="story-thumb story-thumb--pink">
+              <img src="/assets/diva-project.png" alt="student project 2" />
+            </div>
+            <div class="story-body">
+              <div class="story-title">
+                <a href="https://diva-fact-finder.netlify.app/"
+                  >Launched an AI animal fact finder</a
+                >
+              </div>
+              <div class="story-author">Godiva, age 7</div>
+              <div class="story-tag">Web development</div>
+            </div>
+          </div>
+          <div data-reveal="up" data-delay="60" class="story-card">
+            <div class="story-thumb story-thumb--cyan">
+              <img src="/assets/jason-project.png" alt="student project 3" />
+            </div>
+            <div class="story-body">
+              <div class="story-title">
+                <a href="https://jasonsbuisnesscard.netlify.app/"
+                  >Made a digital business card</a
+                >
+              </div>
+              <div class="story-author">Jason, age 9</div>
+              <div class="story-tag">Web Development</div>
+            </div>
+          </div>
+          <div data-reveal="up" data-delay="120" class="story-card">
+            <div class="story-thumb story-thumb--purple">
+              <img src="/assets/ire-project.png" alt="student project 1" />
+            </div>
+            <div class="story-body">
+              <div class="story-title">
+                <a href="https://faiprochatboxai.netlify.app/"
+                  >Built his first AI chatbot</a
+                >
+              </div>
+              <div class="story-author">Iremide, age 17</div>
+              <div class="story-tag">AI App</div>
+            </div>
+          </div>
+          <!-- <div data-reveal="up" data-delay="180" class="story-card">
+            <div class="story-thumb story-thumb--purple">
+              <span>PROJECT SCREENSHOT</span>
+            </div>
+            <div class="story-body">
+              <div class="story-title">Programmed a line-following robot</div>
+              <div class="story-author">Tobi, age 12</div>
+              <div class="story-tag">Robotics &amp; electronics</div>
+            </div>
+          </div>
+          <div data-reveal="up" data-delay="240" class="story-card">
+            <div class="story-thumb story-thumb--pink">
+              <span>PROJECT SCREENSHOT</span>
+            </div>
+            <div class="story-body">
+              <div class="story-title">Designed a habit-tracker app</div>
+              <div class="story-author">Chidinma, age 15</div>
+              <div class="story-tag">UX/UI &amp; digital design</div>
+            </div>
+          </div>
+          <div data-reveal="up" data-delay="300" class="story-card">
+            <div class="story-thumb story-thumb--cyan">
+              <span>PROJECT SCREENSHOT</span>
+            </div>
+            <div class="story-body">
+              <div class="story-title">Built a weather app with real data</div>
+              <div class="story-author">Emeka, age 13</div>
+              <div class="story-tag">Python &amp; coding foundations</div>
+            </div>
+          </div>
+          <div data-reveal="up" class="story-card">
+            <div class="story-thumb story-thumb--purple">
+              <span>PROJECT SCREENSHOT</span>
+            </div>
+            <div class="story-body">
+              <div class="story-title">Created a multiplayer quiz game</div>
+              <div class="story-author">Kelechi, age 10</div>
+              <div class="story-tag">Game design</div>
+            </div>
+          </div>
+          <div data-reveal="up" data-delay="60" class="story-card">
+            <div class="story-thumb story-thumb--pink">
+              <span>PROJECT SCREENSHOT</span>
+            </div>
+            <div class="story-body">
+              <div class="story-title">Coded a personal blog from scratch</div>
+              <div class="story-author">Ngozi, age 17</div>
+              <div class="story-tag">Web development</div>
+            </div>
+          </div>
+          <div data-reveal="up" data-delay="120" class="story-card">
+            <div class="story-thumb story-thumb--cyan">
+              <span>PROJECT SCREENSHOT</span>
+            </div>
+            <div class="story-body">
+              <div class="story-title">Automated a smart nightlight</div>
+              <div class="story-author">Femi, age 9</div>
+              <div class="story-tag">Robotics &amp; electronics</div>
+            </div>
+          </div> -->
+        </div>
+      </section>
 
-  <!-- HEADER + PROJECT GRID -->
-  <section class="stories">
-    <div class="stories-head">
-      <img src="/assets/pose-pencil.png" alt="Stix mascot holding a giant pencil">
-      <h1>What our students build</h1>
-    </div>
-    <p class="stories-sub">Real projects, designed, built, and published by our students.</p>
+      <!-- FINAL CTA -->
+      <section id="cta" class="final-cta">
+        <div data-reveal="pop" class="final-cta-card">
+          <img
+            class="final-cta-mascot"
+            src="/assets/pose-cheer.png"
+            alt="Stix mascot with both arms raised"
+          />
+          <div class="final-cta-copy">
+            <h2>Your child's project could be next</h2>
+            <p>Book a free trial class now</p>
+            <a class="btn-final-cta" href="/book-trial"
+              >Book a free trial class</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
 
-    <div class="stories-grid portfolio-grid">
-      <div data-reveal="up" class="story-card">
-        <div class="story-thumb story-thumb--purple"><span>PROJECT SCREENSHOT</span></div>
-        <div class="story-body">
-          <div class="story-title">Built her first platformer game</div>
-          <div class="story-author">Aisha, age 11</div>
-          <div class="story-tag">Game design</div>
-        </div>
-      </div>
-      <div data-reveal="up" data-delay="60" class="story-card">
-        <div class="story-thumb story-thumb--pink"><span>PROJECT SCREENSHOT</span></div>
-        <div class="story-body">
-          <div class="story-title">Launched a portfolio website</div>
-          <div class="story-author">Daniel, age 14</div>
-          <div class="story-tag">Web development</div>
-        </div>
-      </div>
-      <div data-reveal="up" data-delay="120" class="story-card">
-        <div class="story-thumb story-thumb--cyan"><span>PROJECT SCREENSHOT</span></div>
-        <div class="story-body">
-          <div class="story-title">Pitched a recycling app</div>
-          <div class="story-author">Zainab, age 16</div>
-          <div class="story-tag">Tech entrepreneurship</div>
-        </div>
-      </div>
-      <div data-reveal="up" data-delay="180" class="story-card">
-        <div class="story-thumb story-thumb--purple"><span>PROJECT SCREENSHOT</span></div>
-        <div class="story-body">
-          <div class="story-title">Programmed a line-following robot</div>
-          <div class="story-author">Tobi, age 12</div>
-          <div class="story-tag">Robotics &amp; electronics</div>
-        </div>
-      </div>
-      <div data-reveal="up" data-delay="240" class="story-card">
-        <div class="story-thumb story-thumb--pink"><span>PROJECT SCREENSHOT</span></div>
-        <div class="story-body">
-          <div class="story-title">Designed a habit-tracker app</div>
-          <div class="story-author">Chidinma, age 15</div>
-          <div class="story-tag">UX/UI &amp; digital design</div>
-        </div>
-      </div>
-      <div data-reveal="up" data-delay="300" class="story-card">
-        <div class="story-thumb story-thumb--cyan"><span>PROJECT SCREENSHOT</span></div>
-        <div class="story-body">
-          <div class="story-title">Built a weather app with real data</div>
-          <div class="story-author">Emeka, age 13</div>
-          <div class="story-tag">Python &amp; coding foundations</div>
-        </div>
-      </div>
-      <div data-reveal="up" class="story-card">
-        <div class="story-thumb story-thumb--purple"><span>PROJECT SCREENSHOT</span></div>
-        <div class="story-body">
-          <div class="story-title">Created a multiplayer quiz game</div>
-          <div class="story-author">Kelechi, age 10</div>
-          <div class="story-tag">Game design</div>
-        </div>
-      </div>
-      <div data-reveal="up" data-delay="60" class="story-card">
-        <div class="story-thumb story-thumb--pink"><span>PROJECT SCREENSHOT</span></div>
-        <div class="story-body">
-          <div class="story-title">Coded a personal blog from scratch</div>
-          <div class="story-author">Ngozi, age 17</div>
-          <div class="story-tag">Web development</div>
-        </div>
-      </div>
-      <div data-reveal="up" data-delay="120" class="story-card">
-        <div class="story-thumb story-thumb--cyan"><span>PROJECT SCREENSHOT</span></div>
-        <div class="story-body">
-          <div class="story-title">Automated a smart nightlight</div>
-          <div class="story-author">Femi, age 9</div>
-          <div class="story-tag">Robotics &amp; electronics</div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <div id="site-footer"></div>
 
-  <!-- FINAL CTA -->
-  <section id="cta" class="final-cta">
-    <div data-reveal="pop" class="final-cta-card">
-      <img class="final-cta-mascot" src="/assets/pose-cheer.png" alt="Stix mascot with both arms raised">
-      <div class="final-cta-copy">
-        <h2>Your child's project could be next</h2>
-        <p>Book a free trial class — no card, no commitment.</p>
-        <a class="btn-final-cta" href="/book-trial">Book a free trial class</a>
-      </div>
-    </div>
-  </section>
+    <script src="/js/layout.js"></script>
 
-</main>
-
-<div id="site-footer"></div>
-
-<script src="/js/layout.js"></script>
-
-<script src="/js/main.js"></script>
-</body>
+    <script src="/js/main.js"></script>
+  </body>
 </html>

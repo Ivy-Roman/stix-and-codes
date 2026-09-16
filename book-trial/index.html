@@ -1,266 +1,438 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book a Free Trial Class | Stix and Codes Academy</title>
-<meta name="description" content="Book a free, no-commitment trial class for your child. Tell us their age and interests and we'll be in touch within 24 hours.">
-<link rel="icon" href="/assets/logo-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css">
-</head>
-<body data-page="book-trial">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book a Free Trial Class | Stix and Codes Academy</title>
+    <meta
+      name="description"
+      content="Book a free, no-commitment trial class for your child. Tell us their age and interests and we'll be in touch within 24 hours."
+    />
+    <link rel="icon" href="/assets/logo-mark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body data-page="book-trial">
+    <div id="site-header"></div>
 
-<div id="site-header"></div>
-
-<main>
-
-  <!-- HEADER -->
-  <section class="page-hero">
-    <div class="page-hero-inner">
-      <div data-reveal="left" class="page-hero-copy">
-        <h1>Book a free trial class</h1>
-        <p>See how your child learns with us. No cost, no commitment. Pick a band, tell us a little about your child, and we'll be in touch to schedule.</p>
-        <div class="trial-tags">
-          <div class="trial-tag" style="background:var(--cyan-tint);color:var(--purple-text);">Free 1-hour session</div>
-          <div class="trial-tag" style="background:var(--purple-chip);color:var(--purple-dark);">No card required</div>
-          <div class="trial-tag" style="background:var(--pink-tint);color:var(--pink-dark);">Reply within 24 hours</div>
-        </div>
-      </div>
-      <div data-reveal="right" class="page-hero-art">
-        <div class="page-hero-art-box" style="background:var(--purple-chip);">
-          <img src="/assets/pose-cheer.png" alt="Stix mascot cheering">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FORM -->
-  <section id="form" class="trial-form-section">
-    <div class="trial-form-inner">
-
-      <div id="trial-success" class="trial-success" hidden>
-        <div class="trial-success-art"><img src="/assets/pose-walkwave.png" alt="Stix mascot waving"></div>
-        <h2>You're booked in.</h2>
-        <p><span id="success-parent-name">Thanks!</span> We've got <span id="success-child-possessive">your child's</span> details and we'll reach out on WhatsApp within 24 hours to confirm a time. Keep an eye on your phone.</p>
-        <p class="portfolio-link">While you wait, see what our students have built → <a href="/portfolio">Portfolio</a></p>
-        <button type="button" id="trial-reset">Book another child</button>
-      </div>
-
-      <form id="trial-form" class="trial-form" name="book-trial" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="book-trial">
-        <p style="position:absolute;left:-9999px;">
-          <label>Don't fill this out if you're human: <input name="bot-field"></label>
-        </p>
-
-        <!-- CHILD -->
-        <div data-reveal="up" class="form-card">
-          <div class="form-card-head">
-            <div class="form-step-num" style="background:var(--purple-chip);color:var(--purple-dark);">1</div>
-            <h2>About your child</h2>
+    <main>
+      <!-- HEADER -->
+      <section class="page-hero">
+        <div class="page-hero-inner">
+          <div data-reveal="left" class="page-hero-copy">
+            <h1>Book a free trial class</h1>
+            <p>
+              See how your child learns with us. No cost, no commitment. Pick a
+              band, tell us a little about your child, and we'll be in touch to
+              schedule.
+            </p>
+            <div class="trial-tags">
+              <div
+                class="trial-tag"
+                style="background: var(--cyan-tint); color: var(--purple-text)"
+              >
+                Free 30-minute session
+              </div>
+              <div
+                class="trial-tag"
+                style="
+                  background: var(--purple-chip);
+                  color: var(--purple-dark);
+                "
+              >
+                No payment required
+              </div>
+              <div
+                class="trial-tag"
+                style="background: var(--pink-tint); color: var(--pink-dark)"
+              >
+                Reply within 24 hours
+              </div>
+            </div>
           </div>
-          <p class="form-card-sub">We use the age to suggest the right learning band.</p>
-          <div class="form-row">
-            <label class="field">
-              <span class="field-label">Child's first name <span class="required">*</span></span>
-              <input type="text" name="child_name" required placeholder="e.g. Zara">
-            </label>
-            <label class="field">
-              <span class="field-label">Child's age <span class="required">*</span></span>
-              <select name="child_age" required>
-                <option value="">Select age</option>
-                <option value="6">6 years old</option>
-                <option value="7">7 years old</option>
-                <option value="8">8 years old</option>
-                <option value="9">9 years old</option>
-                <option value="10">10 years old</option>
-                <option value="11">11 years old</option>
-                <option value="12">12 years old</option>
-                <option value="13">13 years old</option>
-                <option value="14">14 years old</option>
-                <option value="15">15 years old</option>
-                <option value="16">16 years old</option>
-                <option value="17">17 years old</option>
-              </select>
-            </label>
-            <label class="field">
-              <span class="field-label">Age band</span>
-              <select name="age_band">
-                <option value="">Auto-filled from age</option>
-                <option value="Spark">Spark · 6–9</option>
-                <option value="Pulse">Pulse · 10–13</option>
-                <option value="Forge">Forge · 14–17</option>
-              </select>
-              <span class="field-hint" id="band-hint">Pick an age and we'll fill this in.</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- INTERESTS -->
-        <div data-reveal="up" class="form-card">
-          <div class="form-card-head">
-            <div class="form-step-num" style="background:var(--cyan-tint);color:var(--purple-text);">2</div>
-            <h2>What they're interested in</h2>
-          </div>
-          <p class="form-card-sub" id="track-hint">Choose an age band first to see the matching tracks.</p>
-          <div class="form-row" style="margin-bottom:24px;">
-            <label class="field">
-              <span class="field-label">Track of interest <span class="required">*</span></span>
-              <select name="track" id="track-select" required>
-                <option value="">Select a track</option>
-              </select>
-            </label>
-            <label class="field">
-              <span class="field-label">Preferred format</span>
-              <select name="format">
-                <option value="Not sure yet">Not sure yet</option>
-                <option value="One-on-One">One-on-One</option>
-                <option value="Group">Group</option>
-              </select>
-            </label>
-          </div>
-          <div>
-            <span class="field-label" style="display:block;margin-bottom:12px;">Delivery</span>
-            <div class="pill-options">
-              <label class="pill-option">
-                <input type="radio" name="delivery" value="Virtual">
-                <span>Virtual</span>
-              </label>
-              <label class="pill-option">
-                <input type="radio" name="delivery" value="In-person">
-                <span>In-person</span>
-              </label>
-              <label class="pill-option is-checked">
-                <input type="radio" name="delivery" value="Either" checked>
-                <span>Either</span>
-              </label>
+          <div data-reveal="right" class="page-hero-art">
+            <div
+              class="page-hero-art-box"
+              style="background: var(--purple-chip)"
+            >
+              <img src="/assets/pose-cheer.png" alt="Stix mascot cheering" />
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- PARENT -->
-        <div data-reveal="up" class="form-card">
-          <div class="form-card-head">
-            <div class="form-step-num" style="background:var(--pink-tint);color:var(--pink-dark);">3</div>
-            <h2>Parent or guardian contact</h2>
-          </div>
-          <p class="form-card-sub">We follow up on WhatsApp or email, whichever you prefer.</p>
-          <div class="form-row">
-            <label class="field">
-              <span class="field-label">Parent/guardian name <span class="required">*</span></span>
-              <input type="text" name="parent_name" required placeholder="Full name">
-            </label>
-            <label class="field">
-              <span class="field-label">Email <span class="required">*</span></span>
-              <input type="email" name="email" required placeholder="you@email.com">
-            </label>
-            <label class="field">
-              <span class="field-label">Phone / WhatsApp <span class="required">*</span></span>
-              <div class="phone-row">
-                <select name="dial_code">
-                  <option value="+234">+234</option>
-                  <option value="+44">+44</option>
-                  <option value="+1">+1</option>
-                  <option value="other">Other</option>
-                </select>
-                <input type="tel" name="phone" required placeholder="801 234 5678">
+      <!-- FORM -->
+      <section id="form" class="trial-form-section">
+        <div class="trial-form-inner">
+          <form
+            id="trial-form"
+            class="trial-form"
+            name="book-trial"
+            method="POST"
+            action="/book-trial/thank-you"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+          >
+            <input type="hidden" name="form-name" value="book-trial" />
+            <p style="position: absolute; left: -9999px">
+              <label
+                >Don't fill this out if you're human: <input name="bot-field"
+              /></label>
+            </p>
+
+            <!-- CHILD -->
+            <div data-reveal="up" class="form-card">
+              <div class="form-card-head">
+                <div
+                  class="form-step-num"
+                  style="
+                    background: var(--purple-chip);
+                    color: var(--purple-dark);
+                  "
+                >
+                  1
+                </div>
+                <h2>About your child</h2>
               </div>
-            </label>
-            <label class="field">
-              <span class="field-label">Country <span class="required">*</span></span>
-              <select name="country" required>
-                <option value="">Select country</option>
-                <option value="Nigeria">Nigeria</option>
-                <option value="United Kingdom">United Kingdom</option>
-                <option value="United States">United States</option>
-                <option value="Canada">Canada</option>
-                <option value="Other">Other</option>
-              </select>
-              <span class="field-hint">Helps us schedule in your time zone.</span>
-            </label>
+              <p class="form-card-sub">
+                We use the age to suggest the right learning band.
+              </p>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label"
+                    >Child's first name <span class="required">*</span></span
+                  >
+                  <input
+                    type="text"
+                    name="child_name"
+                    required
+                    placeholder="e.g. Zara"
+                  />
+                </label>
+                <label class="field">
+                  <span class="field-label"
+                    >Child's age <span class="required">*</span></span
+                  >
+                  <select name="child_age" required>
+                    <option value="">Select age</option>
+                    <option value="6">6 years old</option>
+                    <option value="7">7 years old</option>
+                    <option value="8">8 years old</option>
+                    <option value="9">9 years old</option>
+                    <option value="10">10 years old</option>
+                    <option value="11">11 years old</option>
+                    <option value="12">12 years old</option>
+                    <option value="13">13 years old</option>
+                    <option value="14">14 years old</option>
+                    <option value="15">15 years old</option>
+                    <option value="16">16 years old</option>
+                    <option value="17">17 years old</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Age band</span>
+                  <select name="age_band">
+                    <option value="">Auto-filled from age</option>
+                    <option value="Spark">Spark · 6-9</option>
+                    <option value="Pulse">Pulse · 10-13</option>
+                    <option value="Forge">Forge · 14-17</option>
+                  </select>
+                  <span class="field-hint" id="band-hint"
+                    >Pick an age and we'll fill this in.</span
+                  >
+                </label>
+              </div>
+            </div>
+
+            <!-- INTERESTS -->
+            <div data-reveal="up" class="form-card">
+              <div class="form-card-head">
+                <div
+                  class="form-step-num"
+                  style="
+                    background: var(--cyan-tint);
+                    color: var(--purple-text);
+                  "
+                >
+                  2
+                </div>
+                <h2>What they're interested in</h2>
+              </div>
+              <p class="form-card-sub" id="track-hint">
+                Choose an age band first to see the matching tracks.
+              </p>
+              <div class="form-row" style="margin-bottom: 24px">
+                <label class="field">
+                  <span class="field-label"
+                    >Track of interest <span class="required">*</span></span
+                  >
+                  <select name="track" id="track-select" required>
+                    <option value="">Select a track</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Preferred format</span>
+                  <select name="format">
+                    <option value="Not sure yet">Not sure yet</option>
+                    <option value="One-on-One">One-on-One</option>
+                    <option value="Group">Group</option>
+                  </select>
+                </label>
+              </div>
+              <div>
+                <span
+                  class="field-label"
+                  style="display: block; margin-bottom: 12px"
+                  >Delivery</span
+                >
+                <div class="pill-options">
+                  <label class="pill-option">
+                    <input type="radio" name="delivery" value="Virtual" />
+                    <span>Virtual</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="delivery" value="In-person" />
+                    <span>In-person</span>
+                  </label>
+                  <label class="pill-option is-checked">
+                    <input
+                      type="radio"
+                      name="delivery"
+                      value="Either"
+                      checked
+                    />
+                    <span>Either</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- PARENT -->
+            <div data-reveal="up" class="form-card">
+              <div class="form-card-head">
+                <div
+                  class="form-step-num"
+                  style="background: var(--pink-tint); color: var(--pink-dark)"
+                >
+                  3
+                </div>
+                <h2>Parent or guardian contact</h2>
+              </div>
+              <p class="form-card-sub">
+                We follow up on WhatsApp or email, whichever you prefer.
+              </p>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label"
+                    >Parent/guardian name <span class="required">*</span></span
+                  >
+                  <input
+                    type="text"
+                    name="parent_name"
+                    required
+                    placeholder="Full name"
+                  />
+                </label>
+                <label class="field">
+                  <span class="field-label"
+                    >Email <span class="required">*</span></span
+                  >
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    placeholder="you@email.com"
+                  />
+                </label>
+                <label class="field">
+                  <span class="field-label"
+                    >Phone / WhatsApp <span class="required">*</span></span
+                  >
+                  <div class="phone-row">
+                    <select
+                      name="dial_code"
+                      id="dial-code-select"
+                      class="dial-code-select"
+                      aria-label="Dial code"
+                    ></select>
+                    <input
+                      type="tel"
+                      name="phone"
+                      required
+                      placeholder="801 234 5678"
+                    />
+                  </div>
+                </label>
+                <label class="field">
+                  <span class="field-label"
+                    >Country <span class="required">*</span></span
+                  >
+                  <select name="country" id="country-select" required>
+                    <option value="">Select country</option>
+                  </select>
+                  <span class="field-hint"
+                    >Helps us schedule in your time zone.</span
+                  >
+                </label>
+              </div>
+            </div>
+
+            <!-- SCHEDULING + OPTIONAL -->
+            <div data-reveal="up" class="form-card form-card--tint">
+              <div class="form-card-head">
+                <div
+                  class="form-step-num"
+                  style="
+                    background: var(--mauve-tint);
+                    color: var(--purple-text);
+                  "
+                >
+                  4
+                </div>
+                <h2>Scheduling &amp; extras</h2>
+              </div>
+              <p class="form-card-sub">
+                All optional, it just helps us get it right first time.
+              </p>
+              <span
+                class="field-label"
+                style="display: block; margin-bottom: 12px"
+                >Preferred days &amp; times</span
+              >
+              <div class="pill-options" style="margin-bottom: 26px">
+                <label class="pill-option pill-option--slot"
+                  ><input type="checkbox" name="slots" value="Weekday" /><span
+                    >Weekday</span
+                  ></label
+                >
+                <label class="pill-option pill-option--slot"
+                  ><input type="checkbox" name="slots" value="Weekend" /><span
+                    >Weekend</span
+                  ></label
+                >
+                <label class="pill-option pill-option--slot"
+                  ><input type="checkbox" name="slots" value="Mornings" /><span
+                    >Mornings</span
+                  ></label
+                >
+                <label class="pill-option pill-option--slot"
+                  ><input
+                    type="checkbox"
+                    name="slots"
+                    value="Afternoons"
+                  /><span>Afternoons</span></label
+                >
+                <label class="pill-option pill-option--slot"
+                  ><input type="checkbox" name="slots" value="Evenings" /><span
+                    >Evenings</span
+                  ></label
+                >
+              </div>
+              <div class="form-row" style="margin-bottom: 22px">
+                <label class="field">
+                  <span class="field-label">How did you hear about us?</span>
+                  <select name="source">
+                    <option value="">Select one</option>
+                    <option value="Instagram">Social Media</option>
+                    <option value="Referral">Referral</option>
+                    <option value="Google">Google</option>
+                    <option value="Event">Event</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="field-label">Anything we should know?</span>
+                  <textarea
+                    name="notes"
+                    rows="3"
+                    placeholder="Learning needs, prior experience, questions…"
+                  ></textarea>
+                </label>
+              </div>
+              <label class="ai-toggle-row" id="ai-toggle-row">
+                <input type="checkbox" name="ai_interest" value="yes" />
+                <span class="label">Interested in AI modules</span>
+                <span class="desc"
+                  >Prompting, AI tools, and safe use will be added to select
+                  tracks.</span
+                >
+              </label>
+            </div>
+
+            <div data-reveal="pop" class="form-submit-row">
+              <button type="submit" class="form-submit-btn">
+                Book my free trial
+              </button>
+              <div class="form-submit-note">
+                We only use these details to arrange the class. No spam, ever.
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- WHAT HAPPENS NEXT -->
+      <section class="next-steps">
+        <div class="next-steps-inner">
+          <h2 data-reveal="up">What happens next</h2>
+          <div class="next-steps-grid">
+            <div data-reveal="pop" class="next-step-card">
+              <div
+                class="next-step-num"
+                style="
+                  background: var(--purple-chip);
+                  color: var(--purple-dark);
+                "
+              >
+                1
+              </div>
+              <div class="next-step-title">We confirm your slot</div>
+              <div class="next-step-desc">
+                A tutor reviews the details and messages you on WhatsApp or
+                email within 24 hours.
+              </div>
+            </div>
+            <div data-reveal="pop" data-delay="100" class="next-step-card">
+              <div
+                class="next-step-num"
+                style="background: var(--cyan-tint); color: var(--purple-text)"
+              >
+                2
+              </div>
+              <div class="next-step-title">Your child sits the class</div>
+              <div class="next-step-desc">
+                A full 30-minute live session with a real tutor, in their
+                suggested band and track.
+              </div>
+            </div>
+            <div data-reveal="pop" data-delay="200" class="next-step-card">
+              <div
+                class="next-step-num"
+                style="background: var(--pink-tint); color: var(--pink-dark)"
+              >
+                3
+              </div>
+              <div class="next-step-title">You get a short report</div>
+              <div class="next-step-desc">
+                What they built, how they took to it, and the path we'd
+                recommend next. No obligation.
+              </div>
+            </div>
           </div>
         </div>
+      </section>
+    </main>
 
-        <!-- SCHEDULING + OPTIONAL -->
-        <div data-reveal="up" class="form-card form-card--tint">
-          <div class="form-card-head">
-            <div class="form-step-num" style="background:var(--mauve-tint);color:var(--purple-text);">4</div>
-            <h2>Scheduling &amp; extras</h2>
-          </div>
-          <p class="form-card-sub">All optional — it just helps us get it right first time.</p>
-          <span class="field-label" style="display:block;margin-bottom:12px;">Preferred days &amp; times</span>
-          <div class="pill-options" style="margin-bottom:26px;">
-            <label class="pill-option pill-option--slot"><input type="checkbox" name="slots" value="Weekday"><span>Weekday</span></label>
-            <label class="pill-option pill-option--slot"><input type="checkbox" name="slots" value="Weekend"><span>Weekend</span></label>
-            <label class="pill-option pill-option--slot"><input type="checkbox" name="slots" value="Mornings"><span>Mornings</span></label>
-            <label class="pill-option pill-option--slot"><input type="checkbox" name="slots" value="Afternoons"><span>Afternoons</span></label>
-            <label class="pill-option pill-option--slot"><input type="checkbox" name="slots" value="Evenings"><span>Evenings</span></label>
-          </div>
-          <div class="form-row" style="margin-bottom:22px;">
-            <label class="field">
-              <span class="field-label">How did you hear about us?</span>
-              <select name="source">
-                <option value="">Select one</option>
-                <option value="Instagram">Instagram</option>
-                <option value="Referral">Referral</option>
-                <option value="Google">Google</option>
-                <option value="Event">Event</option>
-                <option value="Other">Other</option>
-              </select>
-            </label>
-            <label class="field">
-              <span class="field-label">Anything we should know?</span>
-              <textarea name="notes" rows="3" placeholder="Learning needs, prior experience, questions…"></textarea>
-            </label>
-          </div>
-          <label class="ai-toggle-row" id="ai-toggle-row">
-            <input type="checkbox" name="ai_interest" value="yes">
-            <span class="label">Interested in AI modules</span>
-            <span class="desc">Prompting, AI tools, and safe use — added to select tracks.</span>
-          </label>
-        </div>
+    <div id="site-footer"></div>
 
-        <div data-reveal="pop" class="form-submit-row">
-          <button type="submit" class="form-submit-btn">Book my free trial</button>
-          <div class="form-error" id="form-error" role="alert"></div>
-          <div class="form-submit-note">We only use these details to arrange the class. No spam, ever.</div>
-        </div>
-      </form>
-    </div>
-  </section>
+    <script src="/js/layout.js"></script>
 
-  <!-- WHAT HAPPENS NEXT -->
-  <section class="next-steps">
-    <div class="next-steps-inner">
-      <h2 data-reveal="up">What happens next</h2>
-      <div class="next-steps-grid">
-        <div data-reveal="pop" class="next-step-card">
-          <div class="next-step-num" style="background:var(--purple-chip);color:var(--purple-dark);">1</div>
-          <div class="next-step-title">We confirm your slot</div>
-          <div class="next-step-desc">A tutor reviews the details and messages you on WhatsApp or email within 24 hours.</div>
-        </div>
-        <div data-reveal="pop" data-delay="100" class="next-step-card">
-          <div class="next-step-num" style="background:var(--cyan-tint);color:var(--purple-text);">2</div>
-          <div class="next-step-title">Your child sits the class</div>
-          <div class="next-step-desc">A full one-hour live session with a real tutor, in their suggested band and track.</div>
-        </div>
-        <div data-reveal="pop" data-delay="200" class="next-step-card">
-          <div class="next-step-num" style="background:var(--pink-tint);color:var(--pink-dark);">3</div>
-          <div class="next-step-title">You get a short report</div>
-          <div class="next-step-desc">What they built, how they took to it, and the path we'd recommend next. No obligation.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<div id="site-footer"></div>
-
-<script src="/js/layout.js"></script>
-
-<script src="/js/main.js"></script>
-<script src="/js/book-trial.js"></script>
-</body>
+    <script src="/js/main.js"></script>
+    <script src="/js/countries-data.js"></script>
+    <script src="/js/book-trial.js"></script>
+  </body>
 </html>

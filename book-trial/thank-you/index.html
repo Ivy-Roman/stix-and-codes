@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You're Booked In | Stix and Codes Academy</title>
+<meta name="description" content="Your free trial class request has been received. We'll be in touch on WhatsApp within 24 hours.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="book-trial">
+
+<div id="site-header"></div>
+
+<main>
+
+  <section class="trial-form-section">
+    <div class="trial-form-inner">
+      <div class="trial-success">
+        <div class="trial-success-art"><img src="/assets/pose-walkwave.png" alt="Stix mascot waving"></div>
+        <h2 id="success-heading">You're booked in.</h2>
+        <p id="success-message">Thanks! We've got your details and we'll reach out on WhatsApp within 24 hours to confirm a time. Keep an eye on your phone.</p>
+        <p class="portfolio-link">While you wait, see what our students have built → <a href="/portfolio">Portfolio</a></p>
+        <a class="trial-success-btn" href="/book-trial">Book another child</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT HAPPENS NEXT -->
+  <section class="next-steps">
+    <div class="next-steps-inner">
+      <h2 data-reveal="up">What happens next</h2>
+      <div class="next-steps-grid">
+        <div data-reveal="pop" class="next-step-card">
+          <div class="next-step-num" style="background:var(--purple-chip);color:var(--purple-dark);">1</div>
+          <div class="next-step-title">We confirm your slot</div>
+          <div class="next-step-desc">Our admin reviews the details and messages you on WhatsApp or email within 24 hours.</div>
+        </div>
+        <div data-reveal="pop" data-delay="100" class="next-step-card">
+          <div class="next-step-num" style="background:var(--cyan-tint);color:var(--purple-text);">2</div>
+          <div class="next-step-title">Your child sits the class</div>
+          <div class="next-step-desc">A full 30-minute live session with a real tutor, in their suggested band and track.</div>
+        </div>
+        <div data-reveal="pop" data-delay="200" class="next-step-card">
+          <div class="next-step-num" style="background:var(--pink-tint);color:var(--pink-dark);">3</div>
+          <div class="next-step-title">You get a short report</div>
+          <div class="next-step-desc">What they built, how they took to it, and the path we'd recommend next. No obligation.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/js/layout.js"></script>
+<script src="/js/main.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var childName = (params.get('child') || '').trim();
+  var parentName = (params.get('parent') || '').trim();
+  if (parentName) {
+    document.getElementById('success-heading').textContent = 'Thanks, ' + parentName + '.';
+  }
+  if (childName) {
+    var possessive = childName + (/s$/i.test(childName) ? '’' : '’s');
+    document.getElementById('success-message').textContent =
+      'We’ve got ' + possessive + ' details and we’ll reach out on WhatsApp within 24 hours to confirm a time. Keep an eye on your phone.';
+  }
+})();
+</script>
+</body>
+</html>
