@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /book-trial/thank-you
+
+Sitemap: https://stixandcodes.com/sitemap.xml
