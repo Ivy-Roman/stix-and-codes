@@ -126,12 +126,22 @@
     );
   }
 
+  function whatsappFloatHtml() {
+    var whatsapp = SOCIALS[0];
+    return (
+      '<a class="whatsapp-float" href="' + whatsapp.url + '" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + whatsapp.path + '"></path></svg>' +
+      '</a>'
+    );
+  }
+
   function inject() {
     var page = document.body.getAttribute('data-page') || '';
     var headerSlot = document.getElementById('site-header');
     if (headerSlot) headerSlot.outerHTML = headerHtml(page);
     var footerSlot = document.getElementById('site-footer');
     if (footerSlot) footerSlot.outerHTML = footerHtml(page);
+    document.body.insertAdjacentHTML('beforeend', whatsappFloatHtml());
   }
 
   inject();

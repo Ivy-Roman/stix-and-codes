@@ -1478,6 +1478,61 @@ img {
 .nav-link.is-active {
   color: var(--purple);
 }
+
+/* ---------- WhatsApp float button ---------- */
+.whatsapp-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  animation: whatsapp-float-bob 2.6s ease-in-out infinite;
+}
+.whatsapp-float::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25d366;
+  animation: whatsapp-float-ping 2.6s ease-out infinite;
+  z-index: -1;
+}
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  animation-play-state: paused;
+  transform: scale(1.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.whatsapp-float svg {
+  width: 28px;
+  height: 28px;
+  fill: #ffffff;
+}
+@keyframes whatsapp-float-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes whatsapp-float-ping {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float {
+    animation: none;
+  }
+  .whatsapp-float::before {
+    animation: none;
+    display: none;
+  }
+}
 .footer-socials {
   display: flex;
   flex-wrap: wrap;
@@ -3242,6 +3297,87 @@ img {
   color: var(--purple-text);
   font-weight: 600;
   margin: 0;
+}
+
+/* ---------- 404 ---------- */
+.notfound-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+  background: #fff;
+  box-sizing: border-box;
+}
+.notfound-container {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+  max-width: 960px;
+  width: 100%;
+}
+.notfound-art {
+  flex: 0 0 auto;
+  width: 340px;
+  max-width: 42vw;
+}
+.notfound-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: scFloat1 5.6s ease-in-out infinite;
+}
+.notfound-copy {
+  flex: 1;
+  text-align: left;
+}
+.notfound-eyebrow {
+  font-size: 22px;
+  color: var(--purple);
+  margin-bottom: 14px;
+}
+.notfound-copy h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1.18;
+  color: var(--purple-darker);
+  margin: 0 0 16px;
+}
+.notfound-copy p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--purple-text);
+  font-weight: 600;
+  margin: 0 0 28px;
+  max-width: 460px;
+}
+.notfound-copy p a {
+  color: var(--purple);
+  font-weight: 800;
+}
+.notfound-copy p a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 720px) {
+  .notfound-page {
+    padding: 48px 20px;
+  }
+  .notfound-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 28px;
+  }
+  .notfound-art {
+    width: 240px;
+    max-width: 62vw;
+  }
+  .notfound-copy {
+    text-align: center;
+  }
+  .notfound-copy p {
+    margin: 0 auto 28px;
+  }
 }
 
 .contact-methods {
