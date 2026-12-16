@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apply | Stix and Codes Academy</title>
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="Apply to join Stix and Codes Academy as a Game Development Tutor or a Web and App Development Tutor."
+    />
+    <link rel="icon" href="/assets/logo-mark.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body data-page="apply">
+    <header class="nav-wrap">
+      <div class="nav-inner">
+        <a href="/" class="nav-brand">
+          <img class="nav-logo nav-logo--full" src="/assets/logo-full.png" alt="Stix and Codes">
+          <img class="nav-logo nav-logo--mark" src="/assets/logo-mark.png" alt="Stix and Codes">
+        </a>
+        <nav class="nav-links" id="nav-links">
+          <a class="nav-link" href="/">Home</a>
+          <a class="nav-link" href="/programmes">Programmes</a>
+          <a class="nav-link" href="/about">About</a>
+          <a class="nav-link" href="/portfolio">Portfolio</a>
+          <a class="nav-link" href="/for-schools">For Schools</a>
+          <a class="nav-link" href="/contact">Contact</a>
+        </nav>
+        <a class="btn-nav-cta" href="/book-trial">Book free trial</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- JOB DESCRIPTION -->
+      <section class="apply-hero">
+        <div class="apply-hero-inner">
+          <div id="jd-closed" class="jd-closed" hidden data-reveal="up">
+            <img src="/assets/pose-sad.png" alt="Stix mascot looking a little sad" />
+            <div class="jd-closed-copy">
+              <div class="title" id="jd-closed-title">This role is closed</div>
+              <p id="jd-closed-text">
+                We're no longer accepting applications for this role. Have a look at
+                <a href="/careers">our other open roles</a>.
+              </p>
+            </div>
+          </div>
+
+          <div id="jd-body" class="jd-body" hidden>
+            <h1 class="jd-title" id="jd-title" data-reveal="up"></h1>
+
+            <div class="role-block" data-reveal="up">
+              <h2>About us</h2>
+              <p id="jd-about"></p>
+            </div>
+
+            <details class="jd-collapse" open data-reveal="up">
+              <summary>
+                What you will do
+                <span class="jd-collapse-chevron">▾</span>
+              </summary>
+              <ul class="jd-list" id="jd-will-do"></ul>
+            </details>
+
+            <details class="jd-collapse" open data-reveal="up">
+              <summary>
+                What you need
+                <span class="jd-collapse-chevron">▾</span>
+              </summary>
+              <ul class="jd-list" id="jd-need"></ul>
+            </details>
+
+            <div class="role-block role-block--tint" data-reveal="up">
+              <h2>How to apply</h2>
+              <p id="jd-how-to-apply"></p>
+            </div>
+
+            <div class="jd-start-row" data-reveal="pop">
+              <button type="button" class="btn-pill" id="start-application-btn">
+                Start your application
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- APPLICATION FORM -->
+      <section id="apply-form-section" class="trial-form-section" hidden>
+        <div class="trial-form-inner">
+          <form id="apply-form" class="trial-form" novalidate>
+            <!-- Honeypot: left blank by real applicants, invisible to them -->
+            <p style="position: absolute; left: -9999px" aria-hidden="true">
+              <label
+                >Leave this field blank: <input type="text" name="website" id="website" tabindex="-1" autocomplete="off"
+              /></label>
+            </p>
+
+            <!-- YOUR DETAILS -->
+            <div data-reveal="up" class="form-card">
+              <div class="form-card-head">
+                <div class="form-step-num" style="background: var(--purple-chip); color: var(--purple-dark)">1</div>
+                <h2>Your details</h2>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Full name <span class="required">*</span></span>
+                  <input type="text" id="full_name" name="full_name" required placeholder="Your full name" />
+                  <span class="field-error" id="err-full_name"></span>
+                </label>
+                <label class="field">
+                  <span class="field-label">Email <span class="required">*</span></span>
+                  <input type="email" id="email" name="email" required placeholder="you@email.com" />
+                  <span class="field-error" id="err-email"></span>
+                </label>
+                <label class="field">
+                  <span class="field-label">Phone / WhatsApp number <span class="required">*</span></span>
+                  <input type="tel" id="phone" name="phone" required placeholder="e.g. +234 801 234 5678" />
+                  <span class="field-error" id="err-phone"></span>
+                </label>
+                <label class="field">
+                  <span class="field-label">Location (city and country) <span class="required">*</span></span>
+                  <input type="text" id="location" name="location" required placeholder="e.g. Lagos, Nigeria" />
+                  <span class="field-error" id="err-location"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- LINKS -->
+            <div data-reveal="up" class="form-card">
+              <div class="form-card-head">
+                <div class="form-step-num" style="background: var(--cyan-tint); color: var(--purple-text)">2</div>
+                <h2>Your links</h2>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">CV / resume link <span class="required">*</span></span>
+                  <input type="text" id="cv_link" name="cv_link" required placeholder="Google Drive, Dropbox or similar link" />
+                  <span class="field-hint">Set sharing to "Anyone with the link can view" so we can open it.</span>
+                  <span class="field-error" id="err-cv_link"></span>
+                </label>
+                <label class="field">
+                  <span class="field-label">LinkedIn profile</span>
+                  <input type="text" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/yourname" />
+                  <span class="field-error" id="err-linkedin"></span>
+                </label>
+              </div>
+              <label class="field" style="margin-top: 20px">
+                <span class="field-label">Portfolio / GitHub / project links <span class="required">*</span></span>
+                <textarea id="portfolio_links" name="portfolio_links" rows="2" required placeholder="Paste one or more links, one per line"></textarea>
+                <span class="field-hint">At least one link, please.</span>
+                <span class="field-error" id="err-portfolio_links"></span>
+              </label>
+            </div>
+
+            <!-- EXPERIENCE -->
+            <div data-reveal="up" class="form-card">
+              <div class="form-card-head">
+                <div class="form-step-num" style="background: var(--pink-tint); color: var(--pink-dark)">3</div>
+                <h2>Your experience</h2>
+              </div>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Years of experience <span class="required">*</span></span>
+                  <select id="experience_years" name="experience_years" required>
+                    <option value="">Select one</option>
+                    <option value="Less than 1 year">Less than 1 year</option>
+                    <option value="1-2 years">1-2 years</option>
+                    <option value="3-5 years">3-5 years</option>
+                    <option value="5+ years">5+ years</option>
+                  </select>
+                  <span class="field-error" id="err-experience_years"></span>
+                </label>
+              </div>
+              <label class="field" style="margin-top: 20px">
+                <span class="field-label"
+                  >Describe your experience in <span id="exp-field-label">this field</span> and programming
+                  <span class="required">*</span></span
+                >
+                <textarea id="experience_description" name="experience_description" rows="3" required></textarea>
+                <span class="field-error" id="err-experience_description"></span>
+              </label>
+              <label class="field" style="margin-top: 20px">
+                <span class="field-label"
+                  >Have you taught or facilitated learning sessions before, especially with children or teenagers? Tell
+                  us about it. <span class="required">*</span></span
+                >
+                <textarea id="teaching_experience" name="teaching_experience" rows="3" required></textarea>
+                <span class="field-error" id="err-teaching_experience"></span>
+              </label>
+            </div>
+
+            <!-- ROLE-SPECIFIC QUESTIONS -->
+            <div id="extra-fields-card" class="form-card form-card--tint" hidden>
+              <div class="form-card-head">
+                <div class="form-step-num" style="background: var(--mauve-tint); color: var(--purple-text)">4</div>
+                <h2>A few questions for this role</h2>
+              </div>
+              <div id="extra-fields-container"></div>
+            </div>
+
+            <!-- AVAILABILITY & MOTIVATION -->
+            <div data-reveal="up" class="form-card">
+              <div class="form-card-head">
+                <div class="form-step-num" style="background: var(--purple-chip); color: var(--purple-dark)">5</div>
+                <h2>Availability &amp; motivation</h2>
+              </div>
+              <div>
+                <span class="field-label" style="display: block; margin-bottom: 12px"
+                  >Are you available for occasional in-person sessions in Lagos?
+                  <span class="required">*</span></span
+                >
+                <div class="pill-options" id="lagos-availability-group">
+                  <label class="pill-option">
+                    <input type="radio" name="lagos_availability" value="Yes" />
+                    <span>Yes</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="lagos_availability" value="No" />
+                    <span>No</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="lagos_availability" value="Sometimes" />
+                    <span>Sometimes</span>
+                  </label>
+                </div>
+                <span class="field-error" id="err-lagos_availability"></span>
+              </div>
+              <label class="field" style="margin-top: 20px">
+                <span class="field-label">Why Stix and Codes? <span class="required">*</span></span>
+                <textarea id="why_stix" name="why_stix" rows="3" required></textarea>
+                <span class="field-error" id="err-why_stix"></span>
+              </label>
+              <label class="field" style="margin-top: 20px">
+                <span class="field-label">Additional notes</span>
+                <span class="field-hint">You may add anything you think may strengthen your application.</span>
+                <textarea id="additional_notes" name="additional_notes" rows="3"></textarea>
+              </label>
+            </div>
+
+            <div data-reveal="pop" class="form-submit-row">
+              <button type="submit" class="form-submit-btn" id="apply-submit-btn">
+                Submit application
+              </button>
+              <div class="form-error" id="form-level-error"></div>
+              <div class="form-submit-note">
+                We only use these details to review your application. No spam, ever.
+              </div>
+            </div>
+          </form>
+
+          <div id="apply-success" class="trial-success" hidden>
+            <div class="trial-success-art">
+              <img src="/assets/pose-cheer.png" alt="Stix mascot cheering" />
+            </div>
+            <h2>Application received!</h2>
+            <p id="apply-success-text"></p>
+            <a class="trial-success-btn" href="/careers">Back to all roles</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="/assets/logo-full.png" alt="Stix and Codes">
+          <p>Coding, robotics and AI for children 6-17, across Nigeria, the UK, the US and Canada.</p>
+          <div class="footer-socials">
+            <a class="footer-social" href="https://wa.me/2349134153422" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.04 2.2c-5.4 0-9.78 4.38-9.78 9.78 0 1.72.45 3.4 1.3 4.88L2.2 21.8l5.08-1.33a9.74 9.74 0 0 0 4.76 1.22h.01c5.4 0 9.78-4.38 9.78-9.78 0-2.61-1.02-5.07-2.87-6.92a9.71 9.71 0 0 0-6.92-2.87zm0 17.93h-.01a8.1 8.1 0 0 1-4.12-1.13l-.3-.18-3.06.8.82-2.98-.19-.31a8.1 8.1 0 0 1-1.24-4.33 8.13 8.13 0 0 1 13.88-5.74 8.06 8.06 0 0 1 2.38 5.75 8.13 8.13 0 0 1-8.16 8.12zm4.46-6.08c-.24-.12-1.45-.71-1.67-.8-.23-.08-.39-.12-.55.13-.16.24-.63.8-.77.96-.14.17-.29.19-.53.06a6.7 6.7 0 0 1-1.96-1.21 7.4 7.4 0 0 1-1.36-1.7c-.14-.24-.02-.37.1-.5.11-.11.24-.28.36-.43.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.75-1.82-.2-.47-.4-.4-.55-.41h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.7 2.6 4.1 3.64.58.25 1.02.4 1.37.5.58.19 1.1.16 1.52.1.46-.07 1.45-.6 1.65-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.46-.28z"></path></svg></a>
+            <a class="footer-social" href="https://instagram.com/stixandcodesacademy" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.6.23 1 .5 1.4.95.45.44.72.84.95 1.4.17.44.36 1.04.42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2-.23.6-.5 1-.95 1.4-.44.45-.84.72-1.4.95-.44.17-1.04.36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42-.6-.23-1-.5-1.4-.95a3.8 3.8 0 0 1-.95-1.4c-.17-.44-.36-1.04-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.23-.6.5-1 .95-1.4.44-.45.84-.72 1.4-.95.44-.17 1.04-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 1.98c-3.14 0-3.5.01-4.74.07-.95.04-1.46.2-1.8.33-.45.18-.77.39-1.11.73-.34.34-.55.66-.73 1.11-.13.34-.29.85-.33 1.8-.06 1.24-.07 1.6-.07 4.74s.01 3.5.07 4.74c.04.95.2 1.46.33 1.8.18.45.39.77.73 1.11.34.34.66.55 1.11.73.34.13.85.29 1.8.33 1.24.06 1.6.07 4.74.07s3.5-.01 4.74-.07c.95-.04 1.46-.2 1.8-.33.45-.18.77-.39 1.11-.73.34-.34.55-.66.73-1.11.13-.34.29-.85.33-1.8.06-1.24.07-1.6.07-4.74s-.01-3.5-.07-4.74c-.04-.95-.2-1.46-.33-1.8a2.9 2.9 0 0 0-.73-1.11 2.9 2.9 0 0 0-1.11-.73c-.34-.13-.85-.29-1.8-.33-1.24-.06-1.6-.07-4.74-.07zm0 3.37a4.45 4.45 0 1 1 0 8.9 4.45 4.45 0 0 1 0-8.9zm0 7.34a2.89 2.89 0 1 0 0-5.78 2.89 2.89 0 0 0 0 5.78zm5.66-7.54a1.04 1.04 0 1 1-2.08 0 1.04 1.04 0 0 1 2.08 0z"></path></svg></a>
+            <a class="footer-social" href="https://web.facebook.com/profile.php?id=61575824289282" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-8.2h2.8l.42-3.26H13.5V8.36c0-.94.26-1.58 1.61-1.58h1.72V3.86c-.3-.04-1.32-.13-2.5-.13-2.48 0-4.18 1.51-4.18 4.29v2.42H7.33v3.26h2.82v8.2h3.35z"></path></svg></a>
+            <a class="footer-social" href="https://tiktok.com/@stixandcodes" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.1v13.3a2.3 2.3 0 1 1-1.7-2.22V9.86a5.5 5.5 0 1 0 4.94 5.47V8.9a6.3 6.3 0 0 0 3.6 1.13V6.85A3.63 3.63 0 0 1 16.6 2z"></path></svg></a>
+            <a class="footer-social" href="https://threads.net/@stixandcodesacademy" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.2 22c-2.9-.02-5.13-.98-6.62-2.85C4.25 17.48 3.57 15.16 3.55 12.2v-.02c.02-2.96.7-5.28 2.03-6.94C7.07 3.37 9.3 2.4 12.2 2.39h.01c2.23.02 4.1.6 5.55 1.74 1.36 1.07 2.32 2.6 2.85 4.54l-1.94.54c-.9-3.26-3.1-4.87-6.47-4.9-2.25.02-3.95.73-5.05 2.12-1.03 1.3-1.56 3.17-1.58 5.57.02 2.4.55 4.28 1.58 5.58 1.1 1.38 2.8 2.1 5.05 2.11 2.03-.01 3.38-.49 4.5-1.6 1.28-1.26 1.26-2.8.85-3.75-.24-.55-.68-1.01-1.27-1.36-.15 1.05-.48 1.9-1 2.55-.7.87-1.7 1.35-2.98 1.42-.97.05-1.9-.17-2.63-.64a3.05 3.05 0 0 1-1.45-2.37c-.06-1.02.35-1.95 1.14-2.63.76-.64 1.83-1.02 3.1-1.09.93-.05 1.8 0 2.6.13-.1-.65-.32-1.16-.64-1.52-.44-.5-1.12-.75-2.02-.76h-.03c-.72 0-1.7.2-2.32 1.13l-1.65-1.11c.83-1.24 2.19-1.93 3.97-1.93h.04c1.47.01 2.63.46 3.44 1.35.72.79 1.12 1.9 1.19 3.29.16.07.32.14.47.22 1.36.64 2.36 1.6 2.88 2.79.73 1.66.8 4.37-1.4 6.54-1.5 1.48-3.33 2.15-5.9 2.17h-.01zm1.24-9.28c-.17 0-.34 0-.52.02-1.6.09-2.6.82-2.54 1.87.06 1.1 1.28 1.61 2.45 1.55 1.08-.06 2.48-.48 2.72-3.27a7.6 7.6 0 0 0-2.1-.17z"></path></svg></a>
+            <a class="footer-social" href="https://linkedin.com/company/stixandcodesacademy" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.94 5.1a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0zM3.3 8.5h3.4V21H3.3V8.5zm5.5 0h3.25v1.7h.05c.45-.86 1.56-1.76 3.2-1.76 3.43 0 4.06 2.25 4.06 5.18V21h-3.4v-6.53c0-1.56-.03-3.56-2.17-3.56-2.17 0-2.5 1.7-2.5 3.45V21H8.8V8.5z"></path></svg></a>
+            <a class="footer-social" href="https://youtube.com/@stixandcodes" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.77 2.77 0 0 0-1.95-1.96C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.65.46A2.77 2.77 0 0 0 2.4 7.2C1.94 8.93 1.94 12 1.94 12s0 3.07.46 4.8a2.77 2.77 0 0 0 1.95 1.94c1.72.46 7.65.46 7.65.46s5.93 0 7.65-.46a2.77 2.77 0 0 0 1.95-1.95c.46-1.72.46-4.79.46-4.79s0-3.07-.46-4.8zM10.1 15.3V8.7l5.72 3.3-5.72 3.3z"></path></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Explore</div>
+          <div class="footer-links">
+            <a href="/">Home</a>
+            <a href="/programmes">Programmes</a>
+            <a href="/portfolio">Portfolio</a>
+            <a href="/about">About</a>
+            <a href="/book-trial">Book a Free Trial Class</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Company</div>
+          <div class="footer-links">
+            <a href="/for-schools">For Schools</a>
+            <a href="/careers">Careers</a>
+            <a href="/contact">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Stix and Codes Academy. All rights reserved.</div>
+    </footer>
+
+    <script src="/js/layout.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/roles.js"></script>
+    <script src="/js/apply.js"></script>
+  </body>
+</html>

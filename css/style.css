@@ -18,9 +18,9 @@
   --pink-border-hover: #eda3c1;
 
   --cyan: #6ed3e0;
-  --cyan-dark: #6DD3E0;
-  --cyan-tint: #D4F0F4;
-  --cyan-border-hover: #B6E8EF;
+  --cyan-dark: #6dd3e0;
+  --cyan-tint: #d4f0f4;
+  --cyan-border-hover: #b6e8ef;
 
   --mauve: #5c1e4a;
   --mauve-tint: #f0e6ee;
@@ -1298,6 +1298,60 @@ img {
   max-width: 520px;
 }
 
+/* ---------- Press ---------- */
+.press-strip {
+  padding: 36px 24px 0px;
+  background: #fff;
+}
+.press-strip-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+.press-strip-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--purple-text);
+  opacity: 0.6;
+  margin: 0 0 24px;
+}
+.press-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+.press-logo-link {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  opacity: 0.9;
+  transition: opacity 0.2s;
+}
+.press-logo-link:hover,
+.press-logo-link:focus-visible {
+  opacity: 1;
+}
+.press-logo-link img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+}
+@media (max-width: 560px) {
+  .press-logos {
+    gap: 32px;
+  }
+  .press-logo-link {
+    height: 42px;
+  }
+}
+
 /* ---------- Testimonials ---------- */
 .testimonials {
   max-width: 1180px;
@@ -1493,11 +1547,13 @@ img {
   border-radius: 50%;
   background: #25d366;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
   animation: whatsapp-float-bob 2.6s ease-in-out infinite;
 }
 .whatsapp-float::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
@@ -1517,12 +1573,23 @@ img {
   fill: #ffffff;
 }
 @keyframes whatsapp-float-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 @keyframes whatsapp-float-ping {
-  0% { transform: scale(1); opacity: 0.45; }
-  100% { transform: scale(1.7); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .whatsapp-float {
@@ -3944,5 +4011,199 @@ img {
   .accent-panel-copy h2,
   .ai-band-copy h2 {
     padding-right: 76px;
+  }
+}
+
+/* =========================================================
+   APPLY PAGE (job description + application form)
+   ========================================================= */
+.required {
+  color: var(--pink-dark);
+}
+.field-label {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--purple-darker);
+}
+.apply-hero {
+  background: var(--purple-tint-2);
+  padding: 44px 24px 56px;
+}
+.apply-hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.jd-closed {
+  background: var(--purple-tint-2);
+  border: 2px solid #f4c6d8;
+  border-radius: 24px;
+  padding: 30px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.jd-closed img {
+  width: 76px;
+  flex: none;
+}
+.jd-closed-copy {
+  flex: 1 1 260px;
+  min-width: min(100%, 220px);
+}
+.jd-closed-copy .title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--purple-darker);
+  margin-bottom: 8px;
+}
+.jd-closed-copy p {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--purple-text);
+  font-weight: 600;
+  margin: 0;
+}
+.jd-closed-copy a {
+  color: var(--pink-dark);
+  font-weight: 800;
+  border-bottom: 2px solid #f4c6d8;
+}
+.jd-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.jd-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 4.2vw, 40px);
+  line-height: 1.14;
+  color: var(--purple-darker);
+  margin: 0;
+  text-wrap: pretty;
+}
+.jd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.jd-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.jd-list li:last-child {
+  margin-bottom: 0;
+}
+.jd-collapse {
+  background: #fff;
+  border: 2px solid var(--purple-border);
+  border-radius: 26px;
+  padding: 32px;
+  box-shadow: 0 14px 32px rgba(92, 30, 74, 0.06);
+}
+.jd-collapse summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 23px;
+  color: var(--purple-darker);
+}
+.jd-collapse summary::-webkit-details-marker {
+  display: none;
+}
+.jd-collapse summary::marker {
+  content: '';
+}
+.jd-collapse-chevron {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: var(--purple-chip);
+  color: var(--purple-dark);
+  font-size: 15px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+.jd-collapse > .jd-list,
+.jd-collapse > p {
+  margin-top: 18px;
+}
+.jd-start-row {
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+}
+@media (max-width: 640px) {
+  .jd-collapse-chevron {
+    display: flex;
+  }
+  .jd-collapse[open] .jd-collapse-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.checkbox-group-block + .checkbox-group-block {
+  margin-top: 16px;
+}
+.checkbox-group-label {
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  color: var(--purple-dark);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: block;
+}
+.field-inline-other {
+  margin-top: 12px;
+  max-width: 360px;
+}
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: var(--pink-dark);
+}
+.field-error {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pink-dark);
+  min-height: 16px;
+}
+.checkbox-group-error {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--pink-dark);
+  margin-top: 10px;
+}
+
+.role-view-btn.is-closed,
+.btn-pill-pink.is-closed {
+  background: #fff;
+  color: var(--purple-text);
+  opacity: 0.55;
+  cursor: default;
+  pointer-events: none;
+  box-shadow: none;
+}
+.role-view-btn.is-closed:hover {
+  background: #fff;
+  color: var(--purple-text);
+}
+
+@media (max-width: 640px) {
+  .jd-collapse {
+    padding: 22px;
   }
 }
